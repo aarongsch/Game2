@@ -127,4 +127,21 @@ Assets/_Game/
 
 ## Current status
 
-Phase A (the base) has not started. Next step: A1, project and repo.
+Claude keeps this list up to date as a to-do list. The plan's day targets are soft; only the hard deadlines above count.
+
+### Phase A: the base
+
+- [x] A1 Project and repo: Unity project, .gitignore, GitHub repo, `Assets/_Game` folders (with `.gitkeep`), sorting layers, `House.unity` in the build list, TMP essentials, Dev 2 invited
+- [x] A2 House scene with boxes: camera + `CameraFit`, `Floor` and `Staircase` prefabs in `Prefabs/World`. Placeholder layout: floor lines at y −4.5 / −1.5 / 1.5, walk limits ±8.5, stairs basement→ground on the right (5.5 → 7.5), ground→top on the left (−5.5 → −7.5)
+- [ ] A3 Players: `PlayerKeys`, `PlayerController`, two player prefabs
+- [ ] A4 Interacting: `Interactable`
+- [ ] A5 Minigame kit: `Minigame`, `StartMinigame`, `MashMinigame`, `MG_Template`, `MinigameTester`, template test scene
+- [ ] A6 Data files: `ItemData`, `DamageData`, `GhostData`, `NightSettings` + placeholder assets
+- [ ] A7 Core: `GameManager`, `Inventory`, `Backpack`, `AudioManager`, debug text
+- [ ] A8 Hand over: push and tell Dev 2 "Base ready"
+
+### Open points
+
+- Artist's layout sketch: not received yet. Floor heights and stair positions in A2 are placeholders; change them in the Inspector when it arrives.
+- Commits on `main` are not pushed yet (user pushes or asks Claude to).
+- Product Name is `PhantasticFixers` (no space); this is the name of the Windows .exe.
