@@ -1,0 +1,130 @@
+# Phantastic Fixers (Proyecto II)
+
+A 2D local co-op Unity game for two players on one keyboard. An Exorcist and a Handyman keep a haunted house standing until 06:00. This is a university project for group A2, made by two devs and one artist in two weeks.
+
+## Source of truth
+
+The team plan and the GDD are Claude Docs. Read them with the Claude Docs tools, not with web fetch, because they are private.
+
+- Team plan (English): https://claude.ai/artifact/6D8UTTKVRaYQo9CJSfug4a. It has the steps per person, the base API, the folder rules and the cut order.
+- GDD (Spanish): https://claude.ai/artifact/YSysLhAm1Ze93ZSXUToCsF
+
+If this file and the plan disagree, the plan wins. Read the matching plan section before starting a step.
+
+## How to work with me (Dev 1)
+
+- I am a C# beginner. Write simple code with plain `//` line comments. Don't use `<summary>` XML comments or advanced patterns unless they are needed.
+- Give me the steps and the code in the chat. Don't edit, create or delete project files yourself unless I ask you to. I make the changes in Unity and in the editor myself.
+- Go one plan step at a time (A1, A2, …). Say which files change and where each script goes.
+- I present in Spanish. Write code, comments and commits in English.
+- Commit or push only when I ask.
+
+## Team and deadlines
+
+- **Dev 1 (me):** builds the base first (phase A), then gameplay (B), integration (C) and finishing (D). Owns `main`.
+- **Dev 2:** has no Claude. Starts only after the base is done, works on branch `dev2`, and is done by Fri 11 Dec 2026. Dev 2's commits are not reviewed, so check their work when merging `dev2`.
+- **Artist:** delivers files, and Dev 1 imports them into Unity.
+- **Deadlines:**
+  - GDD as "GDD Proyecto 2.pdf": Sun 13 Dec 2026
+  - Package, executable and a 6–8 min video: Wed 16 Dec
+  - Presentation: Fri 18 Dec
+  - Content freeze: 13 Dec
+
+## Tech setup
+
+- Unity **6000.3.19f1** with the Universal 2D (URP) template, the new Input System (`Keyboard.current`) and TextMeshPro. No external plugins.
+- Orthographic camera size 5.4 at 100 pixels per unit (1920×1080), plus a `CameraFit` script for 16:10.
+- Sorting layers: Background, Damage, Front, Characters, Ghosts.
+- Lights out uses Unity 2D lights: the Global Light 2D is dimmed, the players carry lanterns and the ghosts glow.
+- Balancing lives in ScriptableObjects: ItemData, DamageData, GhostData and NightSettings.
+- Characters face left or right with `flipX`, so the UI above their heads is not mirrored.
+
+## Folders and ownership
+
+```
+Assets/_Game/
+  Art/  Audio/  Data/  Prefabs/  Scenes/  Scripts/  Fonts/
+  Scripts/  Core, Player, Items, House, Ghosts, Minigames, Doll, UI
+  Scenes/   StartScreen, House, Test/
+```
+
+- **Dev 1:**
+  - Scripts/Core, Player, Items, House and Ghosts
+  - `Minigame.cs` and `MinigameTester.cs`
+  - Data
+  - Project Settings, Build Settings, sorting layers and tags
+  - `Scenes/House.unity` (only Dev 1 edits it)
+- **Dev 2:**
+  - The rest of Scripts/Minigames, plus Scripts/Doll and Scripts/UI
+  - Prefabs/Minigames, UI and Doll
+  - `Scenes/StartScreen.unity` and `Scenes/Test/Dev2_*`
+- **Branches:** `main` is Dev 1's. `dev2` is Dev 2's, and Dev 1 merges it at least every second day.
+- **House objects:** everything for the house is built as a prefab and placed in House.unity by Dev 1.
+
+## Base API (Dev 2 codes against this, so keep it stable)
+
+- `PlayerKeys` has `GetPressedDirection()`, `IsHeld(Direction)` and `InteractPressed()`. All key reading goes through it.
+- `Minigame` is the base class:
+  - fields `timeLimit`, `keys` and `timeLeft`
+  - overrides `OnStart()` and `OnPlay()`
+  - result calls `Succeed()` and `Fail()`
+  - internal methods `StartMinigame(PlayerKeys, float extraTime, System.Action<bool>)` and `Cancel()`
+- `Interactable` has `CanInteract(PlayerController)` and `Interact(PlayerController)`.
+- `PlayerController` has `role`, `Keys`, `IsBusy`, `IsPossessed` and `StartMinigame(prefab, extraTime, OnFinished)`.
+- `GameManager.Instance` has:
+  - values `HouseHealth` (0–100), `ClockText`, `IsPlaying`, `Stars` and `LoseReason`
+  - methods `LoseGame`, `PauseGame`, `ResumeGame`, `RestartNight` and `GoToMainMenu`
+- Other singletons:
+  - `Inventory.Instance.GetCount(item)`
+  - `Backpack.Instance.Charge` and `.MaxCharge`
+  - `AudioManager.Instance.PlaySFX(clip)`
+- Minigames use `Time.deltaTime` and never change `Time.timeScale`.
+
+## Game rules (short version)
+
+- **Win and lose:** you win when the clock reaches 06:00 (about 5 real minutes) with house integrity above 0%. You lose at 0% integrity or when the doll gets out. The rating is 1–3 stars by remaining integrity.
+- **Ghosts:**
+  - They appear at fixed spawn points, at most one per room, and more often later in the night.
+  - They never leave on their own. Every few seconds each one breaks something on its floor, or on another floor if its floor is full.
+- **Exorcism:**
+  - A successful exorcism gives backpack charge.
+  - On a failure the ghost stays, and its type effect happens:
+    - Wrecker: 2 more damages
+    - Thief: steals 3 items
+    - Possessor: possesses the Handyman. Freeing him means exorcising it, and that also works in the dark.
+- **Crafting:** the Exorcist crafts materials with keys 1–5 anywhere, and they go straight into the shared inventory. All materials are single use, one per repair:
+
+  | Key | Material | Fixes |
+  | --- | --- | --- |
+  | 1 | Wood | Wall hole |
+  | 2 | Glass | Window |
+  | 3 | Pipe | Leaking pipe |
+  | 4 | Wrench | Toilet |
+  | 5 | Hammer | Floorboards |
+
+- **Damages:**
+  - They sit at fixed spots, each with its own overlay sprite, and drain integrity over time.
+  - A failed repair costs a fixed penalty, and the material is kept.
+  - Per damage type: drain, penalty, frequency weight and minigame.
+  - The electrical box works like a damage with no material, 0 drain and 0 penalty.
+- **Lights out:**
+  - At random times the whole house goes dark.
+  - No exorcism in the dark, except freeing the Handyman, and ghosts break things faster.
+  - The Handyman fixes the electrical box to end it.
+- **Bonus items:** holy water gives more time in the next exorcism, and the cross means the next failed exorcism has no effect. They spawn at random pickup points, are picked up by walking over them, and are used automatically.
+- **Doll room (top floor):**
+  - 20 s: rumbling
+  - 40 s: footsteps
+  - 60 s: scratching, door banging and the door shakes
+  - 65 s: the doll is out and the game is over
+  - Opening the door resets the timer. Both players can check.
+- **Controls (keyboard only):**
+  - Exorcist: WASD, E, and 1–5 for crafting
+  - Handyman: arrow keys, plus Enter or Right Ctrl
+  - Esc pauses.
+  - Minigames use the player's own keys and appear above the player's head.
+- **Optional:** nights 2–3 as harder levels.
+
+## Current status
+
+Phase A (the base) has not started. Next step: A1, project and repo.
