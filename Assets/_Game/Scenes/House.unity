@@ -168,6 +168,7 @@ MonoBehaviour:
   exorcistCanUse: 1
   handymanCanUse: 0
   spriteRenderer: {fileID: 6518884}
+  minigamePrefab: {fileID: 0}
 --- !u!212 &6518884
 SpriteRenderer:
   serializedVersion: 2
@@ -587,6 +588,7 @@ MonoBehaviour:
   exorcistCanUse: 1
   handymanCanUse: 1
   spriteRenderer: {fileID: 532428674}
+  minigamePrefab: {fileID: 633225174023331828, guid: 590fcf8b673be481aba3b4520ab15fc9, type: 3}
 --- !u!212 &532428674
 SpriteRenderer:
   serializedVersion: 2
@@ -1026,6 +1028,7 @@ MonoBehaviour:
   exorcistCanUse: 0
   handymanCanUse: 1
   spriteRenderer: {fileID: 1294176727}
+  minigamePrefab: {fileID: 633225174023331828, guid: 590fcf8b673be481aba3b4520ab15fc9, type: 3}
 --- !u!212 &1294176727
 SpriteRenderer:
   serializedVersion: 2

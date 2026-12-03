@@ -11,7 +11,7 @@ public class Floor : MonoBehaviour
     public float leftLimit = -8.5f;
     public float rightLimit = 8.5f;
 
-        // Finds the floor an object at this height belongs to:
+    // Finds the floor an object at this height belongs to:
     // the highest floor line that is at or below the given Y.
     public static Floor GetFloorAt(float y)
     {

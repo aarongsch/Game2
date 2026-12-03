@@ -29,6 +29,10 @@ public class PlayerController : MonoBehaviour
     // All staircases in the scene
     Staircase[] staircases;
 
+    // The minigame this player plays right now, and who wants the result
+    Minigame currentMinigame;
+    System.Action<bool> minigameFinished;
+
     void Awake()
     {
         Keys = GetComponent<PlayerKeys>();
@@ -43,7 +47,7 @@ public class PlayerController : MonoBehaviour
         SetPosition(transform.position.x);
     }
 
-        void Update()
+    void Update()
     {
         // No moving while playing a minigame or while possessed
         if (IsBusy || IsPossessed) return;
@@ -138,6 +142,29 @@ public class PlayerController : MonoBehaviour
             }
         }
         return nearest;
+    }
+
+    // Shows a minigame above the head. The player can't move until it ends.
+    // onFinished gets true (won) or false (lost).
+    public void StartMinigame(Minigame prefab, float extraTime, System.Action<bool> onFinished)
+    {
+        if (IsBusy) return;
+
+        IsBusy = true;
+        minigameFinished = onFinished;
+        currentMinigame = Instantiate(prefab, minigameAnchor);
+        currentMinigame.StartMinigame(Keys, extraTime, OnMinigameFinished);
+    }
+
+    void OnMinigameFinished(bool success)
+    {
+        IsBusy = false;
+        currentMinigame = null;
+
+        if (minigameFinished != null)
+        {
+            minigameFinished(success);
+        }
     }
 
     // Moves the player to this X, with the feet on the current floor
