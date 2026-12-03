@@ -134,7 +134,7 @@ Claude keeps this list up to date as a to-do list. The plan's day targets are so
 - [x] A1 Project and repo: Unity project, .gitignore, GitHub repo, `Assets/_Game` folders (with `.gitkeep`), sorting layers, `House.unity` in the build list, TMP essentials, Dev 2 invited
 - [x] A2 House scene with boxes: camera + `CameraFit`, `Floor` and `Staircase` prefabs in `Prefabs/World`. Placeholder layout: floor lines at y −4.5 / −1.5 / 1.5, walk limits ±8.5, stairs basement→ground on the right (5.5 → 7.5), ground→top on the left (−5.5 → −7.5)
 - [x] A3 Players: `PlayerKeys`, `PlayerController` (walk, limits, stairs, `flipX`), `Exorcist` and `Handyman` prefabs (boxes 0.8 × 2, pivot at the feet, `MinigameAnchor` at y 2.6). Tested with two players.
-- [ ] A4 Interacting: `Interactable`
+- [x] A4 Interacting: `Interactable` (abstract; `interactRange`, virtual `GetFloor()`, virtual `CanInteract`, abstract `Interact`), `Floor.GetFloorAt(y)`, `PlayerController.TryInteract` + public `FindNearestInteractable()`
 - [ ] A5 Minigame kit: `Minigame`, `StartMinigame`, `MashMinigame`, `MG_Template`, `MinigameTester`, template test scene
 - [ ] A6 Data files: `ItemData`, `DamageData`, `GhostData`, `NightSettings` + placeholder assets
 - [ ] A7 Core: `GameManager`, `Inventory`, `Backpack`, `AudioManager`, debug text
@@ -143,4 +143,5 @@ Claude keeps this list up to date as a to-do list. The plan's day targets are so
 ### Open points
 
 - Artist's layout sketch: not received yet. Floor heights and stair positions in A2 are placeholders; change them in the Inspector when it arrives.
-- Walk limits are where the player's centre (feet pivot) may go, so half a character sticks out past the floor edge. When the sketch arrives, set each limit to the wall minus half a character width (no code change).- Product Name is `PhantasticFixers` (no space); this is the name of the Windows .exe.
+- Walk limits are where the player's centre (feet pivot) may go, so half a character sticks out past the floor edge. When the sketch arrives, set each limit to the wall minus half a character width (no code change).
+- Test objects in `House.unity` (`Test` with `TestA`, `TestB`, `TestC`) and `Scripts/House/TestInteractable.cs`: keep for the A5 test (start a minigame via interact), delete in B1.- Product Name is `PhantasticFixers` (no space); this is the name of the Windows .exe.

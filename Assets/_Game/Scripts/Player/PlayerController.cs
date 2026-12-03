@@ -43,13 +43,14 @@ public class PlayerController : MonoBehaviour
         SetPosition(transform.position.x);
     }
 
-    void Update()
+        void Update()
     {
         // No moving while playing a minigame or while possessed
         if (IsBusy || IsPossessed) return;
 
         Walk();
         UseStairs();
+        TryInteract();
     }
 
     void Walk()
@@ -99,6 +100,44 @@ public class PlayerController : MonoBehaviour
                 }
             }
         }
+    }
+
+        void TryInteract()
+    {
+        if (!Keys.InteractPressed()) return;
+
+        Interactable nearest = FindNearestInteractable();
+        if (nearest != null)
+        {
+            nearest.Interact(this);
+        }
+    }
+
+    // The nearest interactable on this floor that is in range
+    // and that this player may use right now, or null
+    public Interactable FindNearestInteractable()
+    {
+        Interactable[] all = FindObjectsByType<Interactable>(FindObjectsSortMode.None);
+        Interactable nearest = null;
+        float nearestDistance = float.MaxValue;
+        float x = transform.position.x;
+
+        foreach (Interactable item in all)
+        {
+            if (!item.enabled) continue;
+            if (item.GetFloor() != CurrentFloor) continue;
+
+            float distance = Mathf.Abs(item.transform.position.x - x);
+            if (distance > item.interactRange) continue;
+            if (!item.CanInteract(this)) continue;
+
+            if (distance < nearestDistance)
+            {
+                nearest = item;
+                nearestDistance = distance;
+            }
+        }
+        return nearest;
     }
 
     // Moves the player to this X, with the feet on the current floor
