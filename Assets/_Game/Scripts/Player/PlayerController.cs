@@ -1,0 +1,109 @@
+using UnityEngine;
+
+// The two playable characters
+public enum Role { Exorcist, Handyman }
+
+// Moves one player: walk left and right on the current floor,
+// use the stairs with Up and Down, and face the walking direction.
+[RequireComponent(typeof(PlayerKeys))]
+public class PlayerController : MonoBehaviour
+{
+    public Role role;
+
+    [Header("Movement")]
+    public float moveSpeed = 4f;
+    public Floor startFloor;
+
+    [Header("References")]
+    // The sprite that turns left and right (on the Visual child)
+    public SpriteRenderer spriteRenderer;
+    // Empty child above the head where minigames appear (used in A5)
+    public Transform minigameAnchor;
+
+    // Other scripts can read these, but only this script changes them
+    public PlayerKeys Keys { get; private set; }
+    public Floor CurrentFloor { get; private set; }
+    public bool IsBusy { get; private set; }       // playing a minigame (comes in A5)
+    public bool IsPossessed { get; private set; }  // possessed by a ghost (comes in B3)
+
+    // All staircases in the scene
+    Staircase[] staircases;
+
+    void Awake()
+    {
+        Keys = GetComponent<PlayerKeys>();
+    }
+
+    void Start()
+    {
+        staircases = FindObjectsByType<Staircase>(FindObjectsSortMode.None);
+        CurrentFloor = startFloor;
+
+        // Put the feet on the start floor
+        SetPosition(transform.position.x);
+    }
+
+    void Update()
+    {
+        // No moving while playing a minigame or while possessed
+        if (IsBusy || IsPossessed) return;
+
+        Walk();
+        UseStairs();
+    }
+
+    void Walk()
+    {
+        float direction = 0f;
+        if (Keys.IsHeld(Direction.Left)) direction -= 1f;
+        if (Keys.IsHeld(Direction.Right)) direction += 1f;
+
+        // Move, but stay inside the walk limits of this floor
+        float newX = transform.position.x + direction * moveSpeed * Time.deltaTime;
+        newX = Mathf.Clamp(newX, CurrentFloor.leftLimit, CurrentFloor.rightLimit);
+        SetPosition(newX);
+
+        // Face the walking direction (the art looks right by default)
+        if (direction < 0f) spriteRenderer.flipX = true;
+        if (direction > 0f) spriteRenderer.flipX = false;
+    }
+
+    void UseStairs()
+    {
+        Direction pressed = Keys.GetPressedDirection();
+        if (pressed != Direction.Up && pressed != Direction.Down) return;
+
+        float x = transform.position.x;
+
+        foreach (Staircase stairs in staircases)
+        {
+            // Up: we stand at the bottom end of these stairs
+            if (pressed == Direction.Up && stairs.lowerFloor == CurrentFloor)
+            {
+                if (Mathf.Abs(x - stairs.bottomPoint.position.x) <= stairs.useDistance)
+                {
+                    CurrentFloor = stairs.upperFloor;
+                    SetPosition(stairs.topPoint.position.x);
+                    return;
+                }
+            }
+
+            // Down: we stand at the top end of these stairs
+            if (pressed == Direction.Down && stairs.upperFloor == CurrentFloor)
+            {
+                if (Mathf.Abs(x - stairs.topPoint.position.x) <= stairs.useDistance)
+                {
+                    CurrentFloor = stairs.lowerFloor;
+                    SetPosition(stairs.bottomPoint.position.x);
+                    return;
+                }
+            }
+        }
+    }
+
+    // Moves the player to this X, with the feet on the current floor
+    void SetPosition(float x)
+    {
+        transform.position = new Vector3(x, CurrentFloor.transform.position.y, 0f);
+    }
+}
