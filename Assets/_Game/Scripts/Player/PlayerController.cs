@@ -49,6 +49,9 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        // No moving while paused or after the night is over
+        if (GameManager.Instance != null && !GameManager.Instance.IsPlaying) return;
+
         // No moving while playing a minigame or while possessed
         if (IsBusy || IsPossessed) return;
 
@@ -106,7 +109,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-        void TryInteract()
+    void TryInteract()
     {
         if (!Keys.InteractPressed()) return;
 
