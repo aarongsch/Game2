@@ -140,10 +140,20 @@ Claude keeps this list up to date as a to-do list. The plan's day targets are so
 - [x] A7 Core: `GameManager` (`GameState` Playing/Paused/Won/Lost, `HouseHealth`, `DamageHouse`, `NightProgress`, `ClockText`, Esc pause, stars, `LoseReason`, optional pause/win/lose panels, `SkipTime` for tests), `Inventory` (`GetCount`, `IsFull`, `Add`, `Remove`), `Backpack` (`Charge`, `MaxCharge`, `AddCharge`, keys 1–5 craft), `AudioManager` (`PlaySFX`, `PlayMusic`; prefab `Prefabs/Core/AudioManager`, also in MinigameTest), `DebugInfo` text. In House.unity: `Managers` object (GameManager, Inventory, Backpack, AudioManager child), `DebugCanvas` + EventSystem. `PlayerController` stops while not `IsPlaying`.
 - [ ] A8 Hand over: `DEV2_START.md` in the repo root explains setup, test scenes (`Dev2_Minigames` from MinigameTest, `Dev2_House` from House) and the API. Open: tell Dev 2 "Base ready". If the base API changes, update that file too.
 
+### Phase B: gameplay
+
+- [x] B1 Damages: `DamageSpot` (Interactable; `data`, `brokenVisual` on layer Damage, `bubble` on layer Front behind the players with `bubbleIcon` + placeholder `bubbleText` hidden once the material has an icon; drain while broken; handyman only; material checked before and used up on success; fail = `failPenalty`; public `Break()`, `IsBroken`), `DamageManager` (`BreakRandom(floor)` weighted per spot, skips weight 0; `BreakSomething(floor)` falls back to any floor). Prefab `Prefabs/World/DamageSpot`, 9 placeholder spots under `House/DamageSpots` (ElectricalBox at basement x −7.5). Test objects and `TestInteractable` deleted.
+- [ ] B2 Ghosts: spawn points, `GhostSpawner`, `Ghost` (breaks via `DamageManager.BreakSomething`, exorcism, charge, retry pause, Wrecker and Thief effects)
+- [ ] B3 Possession: Possessor effect, frozen handyman, cancelled repair, freeing (also in the dark)
+- [ ] B4 Bonus items: pickup points, spawner, holy water and cross
+- [ ] B5 Lights out: dim global light, lanterns, glowing ghosts, electrical box (`Break()` it), no exorcism in the dark, faster breaking
+- [ ] B6 Core loop playable: merge Dev 2's minigames, assign them in the data files, playtest
+
 ### Open points
 
 - Artist's layout sketch: not received yet. Floor heights and stair positions in A2 are placeholders; change them in the Inspector when it arrives.
 - Walk limits are where the player's centre (feet pivot) may go, so half a character sticks out past the floor edge. When the sketch arrives, set each limit to the wall minus half a character width (no code change).
-- Test objects in `House.unity` (`Test` with `TestA`, `TestB`, `TestC`) and `Scripts/House/TestInteractable.cs`: keep for the A5 test (start a minigame via interact), delete in B1.
-- `DebugCanvas` with `DebugInfo` (test keys K = house −10%, G = charge +3, O = clock +1 h, R = restart) is temporary: delete in C1 when Dev 2's HUD is placed. Keep the EventSystem.
+- B3: `Minigame.Cancel()` gives no callback, so a cancelled repair would leave `DamageSpot.isRepairing` stuck. Possession must end the repair as a failure (callback with false), not a silent cancel.
+- Damage spot positions are placeholders like the rest of the layout.
+- `DebugCanvas` with `DebugInfo` (test keys K = house −10%, G = charge +3, O = clock +1 h, B = break a random spot, R = restart) is temporary: delete in C1 when Dev 2's HUD is placed. Keep the EventSystem.
 - Product Name is `PhantasticFixers` (no space); this is the name of the Windows .exe.
