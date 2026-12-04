@@ -136,7 +136,7 @@ Claude keeps this list up to date as a to-do list. The plan's day targets are so
 - [x] A3 Players: `PlayerKeys`, `PlayerController` (walk, limits, stairs, `flipX`), `Exorcist` and `Handyman` prefabs (boxes 0.8 × 2, pivot at the feet, `MinigameAnchor` at y 2.6). Tested with two players.
 - [x] A4 Interacting: `Interactable` (abstract; `interactRange`, virtual `GetFloor()`, virtual `CanInteract`, abstract `Interact`), `Floor.GetFloorAt(y)`, `PlayerController.TryInteract` + public `FindNearestInteractable()`
 - [x] A5 Minigame kit: `Minigame` (protected `keys`/`timeLeft`, `OnStart`/`OnPlay`, `Succeed`/`Fail`, public `StartMinigame`/`Cancel`, optional `timeBar`, pauses when `Time.timeScale == 0`), `PlayerController.StartMinigame`, `MashMinigame`, `MinigameTester` (T start, C cancel), prefabs `MG_Template` (world space canvas 300×150 at scale 0.01, pivot bottom, sorting layer Ghosts order 100) and `MG_Mash`, test scene `Scenes/Test/MinigameTest.unity`. Dev 2 could start minigames from here if A6–A8 take longer.
-- [ ] A6 Data files: `ItemData`, `DamageData`, `GhostData`, `NightSettings` + placeholder assets
+- [x] A6 Data files: `ItemData` (`ItemKind`, `craftKey`, `chargeCost`), `DamageData` (material, minigame, drain, penalty, weight, break sound), `GhostData` (`GhostType`, minigame, `spawnWeight`, `effectAmount`), `NightSettings` (all per-night balancing). Placeholder assets in `Data/Items` (7), `Data/Damages` (6, incl. ElectricalBox with 0/0/0), `Data/Ghosts` (3), `Data/Nights/Night1`. All minigames are `MG_Mash` for now; sprites, icons and sounds are empty until the art arrives. Values get balanced in C4.
 - [ ] A7 Core: `GameManager`, `Inventory`, `Backpack`, `AudioManager`, debug text
 - [ ] A8 Hand over: push and tell Dev 2 "Base ready"
 
