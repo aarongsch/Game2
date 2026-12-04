@@ -44,4 +44,28 @@ public class Inventory : MonoBehaviour
         counts[item] = GetCount(item) - 1;
         return true;
     }
+
+    // Takes up to "amount" random items (the thief). Returns how many were taken.
+    public int RemoveRandom(int amount)
+    {
+        int taken = 0;
+
+        for (int i = 0; i < amount; i++)
+        {
+            // All items the team has at least one of
+            List<ItemData> owned = new List<ItemData>();
+            foreach (ItemData item in counts.Keys)
+            {
+                if (counts[item] > 0) owned.Add(item);
+            }
+
+            // Nothing left to steal
+            if (owned.Count == 0) break;
+
+            Remove(owned[Random.Range(0, owned.Count)]);
+            taken++;
+        }
+
+        return taken;
+    }
 }

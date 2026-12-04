@@ -143,7 +143,7 @@ Claude keeps this list up to date as a to-do list. The plan's day targets are so
 ### Phase B: gameplay
 
 - [x] B1 Damages: `DamageSpot` (Interactable; `data`, `brokenVisual` on layer Damage, `bubble` on layer Front behind the players with `bubbleIcon` + placeholder `bubbleText` hidden once the material has an icon; drain while broken; handyman only; material checked before and used up on success; fail = `failPenalty`; public `Break()`, `IsBroken`), `DamageManager` (`BreakRandom(floor)` weighted per spot, skips weight 0; `BreakSomething(floor)` falls back to any floor). Prefab `Prefabs/World/DamageSpot`, 9 placeholder spots under `House/DamageSpots` (ElectricalBox at basement x −7.5). Test objects and `TestInteractable` deleted.
-- [ ] B2 Ghosts: spawn points, `GhostSpawner`, `Ghost` (breaks via `DamageManager.BreakSomething`, exorcism, charge, retry pause, Wrecker and Thief effects)
+- [x] B2 Ghosts: `GhostSpawnPoint` (one per room, `CurrentGhost`), `GhostSpawner` (singleton, interval lerps start→end by `NightProgress`, type weighted by `spawnWeight`, `SpawnGhost()`), `Ghost` (Interactable, exorcist only; `Setup(data, point)`; breaks via `BreakSomething(GetFloor())` every `breakInterval`, not while being exorcised; success = charge + destroy; fail = retry pause + effect: Wrecker breaks `effectAmount`, Thief `Inventory.RemoveRandom`, Possessor only logs until B3; placeholder colours red/yellow/cyan). Prefab `Prefabs/Ghosts/Ghost` (Visual circle at y 1.3, layer Ghosts). 6 placeholder points under `House/GhostSpawnPoints`. Test key N = new ghost.
 - [ ] B3 Possession: Possessor effect, frozen handyman, cancelled repair, freeing (also in the dark)
 - [ ] B4 Bonus items: pickup points, spawner, holy water and cross
 - [ ] B5 Lights out: dim global light, lanterns, glowing ghosts, electrical box (`Break()` it), no exorcism in the dark, faster breaking
@@ -155,5 +155,5 @@ Claude keeps this list up to date as a to-do list. The plan's day targets are so
 - Walk limits are where the player's centre (feet pivot) may go, so half a character sticks out past the floor edge. When the sketch arrives, set each limit to the wall minus half a character width (no code change).
 - B3: `Minigame.Cancel()` gives no callback, so a cancelled repair would leave `DamageSpot.isRepairing` stuck. Possession must end the repair as a failure (callback with false), not a silent cancel.
 - Damage spot positions are placeholders like the rest of the layout.
-- `DebugCanvas` with `DebugInfo` (test keys K = house −10%, G = charge +3, O = clock +1 h, B = break a random spot, R = restart) is temporary: delete in C1 when Dev 2's HUD is placed. Keep the EventSystem.
+- `DebugCanvas` with `DebugInfo` (test keys K = house −10%, G = charge +3, O = clock +1 h, B = break a random spot, N = new ghost, R = restart) is temporary: delete in C1 when Dev 2's HUD is placed. Keep the EventSystem.
 - Product Name is `PhantasticFixers` (no space); this is the name of the Windows .exe.
