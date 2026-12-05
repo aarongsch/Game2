@@ -3,6 +3,7 @@ using UnityEngine;
 // One ghost. It stays at its spawn point until it is exorcised,
 // and breaks something every few seconds.
 // The exorcist removes it with E and the ghost's minigame.
+// A Possessor that wins flies into the handyman and stays there until exorcised.
 public class Ghost : Interactable
 {
     public SpriteRenderer spriteRenderer;
@@ -10,11 +11,20 @@ public class Ghost : Interactable
     [Header("Sounds")]
     public AudioClip exorcisedSound;
     public AudioClip failSound;
+    public AudioClip possessSound;
 
     // The ghost's type and values, set by the spawner
     public GhostData Data { get; private set; }
 
+    // True while this ghost is inside the handyman
+    public bool IsPossessing
+    {
+        get { return possessedPlayer != null; }
+    }
+
     GhostSpawnPoint spawnPoint;
+    // The handyman this ghost is inside, or null
+    PlayerController possessedPlayer;
     // Seconds until the next break
     float breakTimer;
     // Seconds until the exorcist may try again after a failure
@@ -37,6 +47,13 @@ public class Ghost : Interactable
     {
         if (retryTimer > 0f) retryTimer -= Time.deltaTime;
 
+        // Inside the handyman: follow him, don't break anything
+        if (IsPossessing)
+        {
+            transform.position = possessedPlayer.transform.position;
+            return;
+        }
+
         // No breaking while being exorcised
         if (isBeingExorcised) return;
 
@@ -46,6 +63,13 @@ public class Ghost : Interactable
             DamageManager.Instance.BreakSomething(GetFloor());
             breakTimer = GameManager.Instance.night.breakInterval;
         }
+    }
+
+    // Inside the handyman the ghost is on his floor, not on its old one
+    public override Floor GetFloor()
+    {
+        if (IsPossessing) return possessedPlayer.CurrentFloor;
+        return base.GetFloor();
     }
 
     // Only the exorcist, not during the minigame, not right after a failure
@@ -66,18 +90,23 @@ public class Ghost : Interactable
 
         if (success)
         {
-            // Sucked into the backpack: charge for the exorcist, the room is free again
+            // Sucked into the backpack: charge for the exorcist
             Backpack.Instance.AddCharge(GameManager.Instance.night.chargePerExorcism);
             AudioManager.Instance.PlaySFX(exorcisedSound);
+
+            // Free the handyman, or free the room
+            if (IsPossessing) possessedPlayer.SetPossessed(false);
             if (spawnPoint != null) spawnPoint.CurrentGhost = null;
+
             Destroy(gameObject);
         }
         else
         {
-            // The ghost stays and does its effect
             AudioManager.Instance.PlaySFX(failSound);
             retryTimer = GameManager.Instance.night.retryPause;
-            DoFailEffect();
+
+            // Inside the handyman a failure only means: try again
+            if (!IsPossessing) DoFailEffect();
         }
     }
 
@@ -97,8 +126,36 @@ public class Ghost : Interactable
         }
         else if (Data.type == GhostType.Possessor)
         {
-            Debug.Log("Possessor: possession comes in B3");
+            PlayerController handyman = FindHandyman();
+
+            // Only one possession at a time
+            if (handyman != null && !handyman.IsPossessed) Possess(handyman);
         }
+    }
+
+    // Flies into the handyman: he can't move, his repair fails, the room is free again
+    void Possess(PlayerController handyman)
+    {
+        possessedPlayer = handyman;
+        handyman.SetPossessed(true);
+
+        if (spawnPoint != null)
+        {
+            spawnPoint.CurrentGhost = null;
+            spawnPoint = null;
+        }
+
+        AudioManager.Instance.PlaySFX(possessSound);
+    }
+
+    PlayerController FindHandyman()
+    {
+        PlayerController[] players = FindObjectsByType<PlayerController>(FindObjectsSortMode.None);
+        foreach (PlayerController player in players)
+        {
+            if (player.role == Role.Handyman) return player;
+        }
+        return null;
     }
 
     // Placeholder colours until the ghost art arrives

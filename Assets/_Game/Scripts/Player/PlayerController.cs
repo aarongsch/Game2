@@ -24,8 +24,8 @@ public class PlayerController : MonoBehaviour
     public PlayerKeys Keys { get; private set; }
     public Floor CurrentFloor { get; private set; }
     public bool IsBusy { get; private set; }       // playing a minigame (comes in A5)
-    public bool IsPossessed { get; private set; }  // possessed by a ghost (comes in B3)
-
+    public bool IsPossessed { get; private set; }  // possessed by a ghost, set by the Possessor
+    
     // All staircases in the scene
     Staircase[] staircases;
 
@@ -168,6 +168,24 @@ public class PlayerController : MonoBehaviour
         {
             minigameFinished(success);
         }
+    }
+
+    // Ends the current minigame as a failure, for example when the handyman gets possessed
+    public void FailMinigame()
+    {
+        if (currentMinigame == null) return;
+
+        currentMinigame.Cancel();
+        OnMinigameFinished(false);
+    }
+
+    // Called by the Possessor ghost. A possessed player can't move or interact.
+    public void SetPossessed(bool possessed)
+    {
+        IsPossessed = possessed;
+
+        // A repair in progress fails
+        if (possessed) FailMinigame();
     }
 
     // Moves the player to this X, with the feet on the current floor
