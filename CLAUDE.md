@@ -145,14 +145,24 @@ Claude keeps this list up to date as a to-do list. The plan's day targets are so
 - [x] B1 Damages: `DamageSpot` (Interactable; `data`, `brokenVisual` on layer Damage, `bubble` on layer Front behind the players with `bubbleIcon` + placeholder `bubbleText` hidden once the material has an icon; drain while broken; handyman only; material checked before and used up on success; fail = `failPenalty`; public `Break()`, `IsBroken`), `DamageManager` (`BreakRandom(floor)` weighted per spot, skips weight 0; `BreakSomething(floor)` falls back to any floor). Prefab `Prefabs/World/DamageSpot`, 9 placeholder spots under `House/DamageSpots` (ElectricalBox at basement x −7.5). Test objects and `TestInteractable` deleted.
 - [x] B2 Ghosts: `GhostSpawnPoint` (one per room, `CurrentGhost`), `GhostSpawner` (singleton, interval lerps start→end by `NightProgress`, type weighted by `spawnWeight`, `SpawnGhost()`), `Ghost` (Interactable, exorcist only; `Setup(data, point)`; breaks via `BreakSomething(GetFloor())` every `breakInterval`, not while being exorcised; success = charge + destroy; fail = retry pause + effect: Wrecker breaks `effectAmount`, Thief `Inventory.RemoveRandom`, Possessor only logs until B3; placeholder colours red/yellow/cyan). Prefab `Prefabs/Ghosts/Ghost` (Visual circle at y 1.3, layer Ghosts). 6 placeholder points under `House/GhostSpawnPoints`. Test key N = new ghost.
 - [x] B3 Possession: `PlayerController.FailMinigame()` (Cancel + callback false) and `SetPossessed(bool)`; `Ghost` Possessor fail effect flies into the handyman (`IsPossessing`, follows him, frees its spawn point, no breaking while inside, `GetFloor` = his floor), one possession at a time, freeing = exorcise that ghost (success frees + charge, failure = retry only). Dark exception comes in B5.
-- [ ] B4 Bonus items: pickup points, spawner, holy water and cross
+- [x] B4 Bonus items: `BonusPickup` (picked up by any player on the same floor within `pickupRange`, stays if the inventory is full; placeholder colours blue/yellow), `BonusSpawner` (singleton, `points` Transform array, one item per point, every `bonusSpawnInterval`, `SpawnBonus()`), `Inventory.UseBonus(kind)`. Holy water is used when an exorcism starts (`holyWaterExtraTime`), the cross on a failed exorcism (not while possessing, not for repairs). Prefab `Prefabs/World/BonusPickup` (layer Front, order 20). 5 placeholder points under `House/BonusPoints`. Test key H = new bonus item.
 - [ ] B5 Lights out: dim global light, lanterns, glowing ghosts, electrical box (`Break()` it), no exorcism in the dark, faster breaking
 - [ ] B6 Core loop playable: merge Dev 2's minigames, assign them in the data files, playtest
 
 ### Open points
 
-- Artist's layout sketch: not received yet. Floor heights and stair positions in A2 are placeholders; change them in the Inspector when it arrives.
+- Artist's layout sketch arrived on 5 Dec (`Art/House/house-sketch.jpeg`, not committed). Decision: keep the placeholder layout until the final artwork arrives, then change everything in one go. What the sketch means for that step:
+  - 4 levels: basement, ground, upper, attic. 10 rooms (basement 2, ground 3, upper 3, attic 2).
+  - Basement is narrower than the house (about x −3.2 to +5.6); the house walls are about −6.6 to +7.1. Every Floor has its own walk limits, so no code change.
+  - Stairs: basement↔ground on the left of the basement, ground↔upper in the middle-right, upper↔attic is a ladder on the left (just another `Staircase`).
+  - Electrical box in the basement on the right. Doll room in the attic on the right, its door at about x 0.3.
+  - Rooms are about 2.1–2.3 units high, so characters shrink to about 1.4–1.5 units (the height of the doors in the sketch). Lower the damage bubble, the ghost visual and `MinigameAnchor` to match. Tell the artist the character height.
+  - Attic left: the roof slopes down, so its left walk limit must keep the head below the roof.
+  - Minigames (3 × 1.5 units) will cover about 1 unit of the floor above. Accepted for now; if it bothers in tests, scale `MG_Template` to about 80%.
+  - Free corners for the HUD: the sky beside the roof (top left and right) and the ground beside the basement (bottom left and right). Tell Dev 2.
+  - Up to 10 rooms means up to 10 ghosts. If tests feel too chaotic, add a `maxGhosts` field to `NightSettings`.
+  - All coordinates above are estimates from the sketch at 1920×1080. Placing the final background in the scene and aligning by eye is the way to set them.
 - Walk limits are where the player's centre (feet pivot) may go, so half a character sticks out past the floor edge. When the sketch arrives, set each limit to the wall minus half a character width (no code change).
 - Damage spot positions are placeholders like the rest of the layout.
-- `DebugCanvas` with `DebugInfo` (test keys K = house −10%, G = charge +3, O = clock +1 h, B = break a random spot, N = new ghost, R = restart) is temporary: delete in C1 when Dev 2's HUD is placed. Keep the EventSystem.
+- `DebugCanvas` with `DebugInfo` (test keys K = house −10%, G = charge +3, O = clock +1 h, B = break a random spot, N = new ghost, H = new bonus item, R = restart) is temporary: delete in C1 when Dev 2's HUD is placed. Keep the EventSystem.
 - Product Name is `PhantasticFixers` (no space); this is the name of the Windows .exe.

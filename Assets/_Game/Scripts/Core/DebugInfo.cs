@@ -4,7 +4,8 @@ using TMPro;
 
 // TEMPORARY: shows the game values until Dev 2's HUD is ready. Delete in C1.
 // Test keys: K = house -10%, G = charge +3, O = clock +1 hour,
-// B = break a random spot, N = new ghost, R = restart (only when paused or over)
+// B = break a random spot, N = new ghost, H = new bonus item,
+// R = restart (only when paused or over)
 public class DebugInfo : MonoBehaviour
 {
     public TextMeshProUGUI text;
@@ -41,6 +42,7 @@ public class DebugInfo : MonoBehaviour
         if (keyboard.oKey.wasPressedThisFrame) game.SkipTime(game.night.nightLength / 6f);
         if (keyboard.bKey.wasPressedThisFrame) DamageManager.Instance.BreakSomething(null);
         if (keyboard.nKey.wasPressedThisFrame) GhostSpawner.Instance.SpawnGhost();
+        if (keyboard.hKey.wasPressedThisFrame) BonusSpawner.Instance.SpawnBonus();
         if (keyboard.rKey.wasPressedThisFrame && !game.IsPlaying) game.RestartNight();
     }
 }

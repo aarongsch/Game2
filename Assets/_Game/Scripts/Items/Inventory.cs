@@ -68,4 +68,21 @@ public class Inventory : MonoBehaviour
 
         return taken;
     }
+
+    // Uses up one bonus item of this kind (holy water or cross).
+    // Returns false if the team has none.
+    public bool UseBonus(ItemKind kind)
+    {
+        // First find one, then remove it (a dictionary can't change while we loop over it)
+        ItemData found = null;
+        foreach (ItemData item in counts.Keys)
+        {
+            if (item.kind == kind && counts[item] > 0) found = item;
+        }
+
+        if (found == null) return false;
+
+        Remove(found);
+        return true;
+    }
 }

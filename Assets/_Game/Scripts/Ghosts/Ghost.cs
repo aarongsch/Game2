@@ -81,7 +81,16 @@ public class Ghost : Interactable
     public override void Interact(PlayerController player)
     {
         isBeingExorcised = true;
-        player.StartMinigame(Data.minigamePrefab, 0f, OnExorcismFinished);
+
+        // Holy water: more time for this exorcism
+        float extraTime = 0f;
+        if (Inventory.Instance.UseBonus(ItemKind.HolyWater))
+        {
+            extraTime = GameManager.Instance.night.holyWaterExtraTime;
+            Debug.Log("Holy water used: +" + extraTime + " s");
+        }
+
+        player.StartMinigame(Data.minigamePrefab, extraTime, OnExorcismFinished);
     }
 
     void OnExorcismFinished(bool success)
@@ -106,7 +115,16 @@ public class Ghost : Interactable
             retryTimer = GameManager.Instance.night.retryPause;
 
             // Inside the handyman a failure only means: try again
-            if (!IsPossessing) DoFailEffect();
+            if (IsPossessing) return;
+
+            // A cross blocks the effect once
+            if (Inventory.Instance.UseBonus(ItemKind.Cross))
+            {
+                Debug.Log("Cross used: the failure has no effect");
+                return;
+            }
+
+            DoFailEffect();
         }
     }
 
