@@ -149,6 +149,18 @@ Claude keeps this list up to date as a to-do list. The plan's day targets are so
 - [x] B5 Lights out: `LightsOutManager` (singleton on Managers; random timer `lightsOutMin/MaxInterval`, `StartLightsOut()` breaks `Spot_ElectricalBox`, ends when the box is no longer broken; fades the Global Light 2D to `darkIntensity` 0.15), `DarkOnlyLight` (in `Scripts/House`; a Light2D only on while dark): `Lantern` spot lights on both player prefabs (radius 2, warm), `Glow` on the ghost prefab (radius 1.2). `Ghost`: no exorcism in the dark unless possessing, `breakIntervalDark` (long timers cut short when it gets dark). UI and TMP texts stay bright (unlit). Test key L = lights out; debug text shows DARK.
 - [ ] B6 Core loop playable: merge Dev 2's minigames, assign them in the data files, playtest
 
+### Dev 2's tasks, done by Dev 1 (from 5 Dec)
+
+Dev 2 hasn't started, so Dev 1 builds these on `main`, in the plan's order.
+
+- [x] Arrow Sequence (`ArrowSequenceMinigame`, `MG_ArrowSequence`): one big arrow at a time; after a right key it hides for `gapTime` (0.15 s, keys ignored), then the next random one appears (repeats allowed); 4–6 arrows, wrong key fails. Placeholder sprite `Art/UI/Arrow_Placeholder.png` (white, points up, turned in code).
+- [ ] Timing Bar (`MG_TimingQuick`, `MG_TimingBar`)
+- [ ] Crank
+- [ ] HUD
+- [ ] Doll room
+- [ ] Screens (StartScreen, pause, win and lose panels)
+- [ ] Small extras (FloatMotion, button hover)
+
 ### Open points
 
 - Artist's layout sketch arrived on 5 Dec (`Art/House/house-sketch.jpeg`, not committed). Decision: keep the placeholder layout until the final artwork arrives, then change everything in one go. What the sketch means for that step:
@@ -164,5 +176,6 @@ Claude keeps this list up to date as a to-do list. The plan's day targets are so
   - All coordinates above are estimates from the sketch at 1920×1080. Placing the final background in the scene and aligning by eye is the way to set them.
 - Walk limits are where the player's centre (feet pivot) may go, so half a character sticks out past the floor edge. When the sketch arrives, set each limit to the wall minus half a character width (no code change).
 - Damage spot positions are placeholders like the rest of the layout.
+- Direction icons in minigames: for now every player sees arrows, also with WASD. When the art arrives, show W/A/S/D key icons for the exorcist and arrow key icons for the handyman (ask the artist for 8 key icons; the minigame can tell the players apart by `keys.up`). This applies to Arrow Sequence and later Crank and Memory.
 - `DebugCanvas` with `DebugInfo` (test keys K = house −10%, G = charge +3, O = clock +1 h, B = break a random spot, N = new ghost, H = new bonus item, L = lights out, R = restart) is temporary: delete in C1 when Dev 2's HUD is placed. Keep the EventSystem.
 - Product Name is `PhantasticFixers` (no space); this is the name of the Windows .exe.

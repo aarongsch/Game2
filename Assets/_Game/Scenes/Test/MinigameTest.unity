@@ -560,7 +560,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2f491004ef9f423184c64f7cdcfa2fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinigameTester
-  minigamePrefab: {fileID: 633225174023331828, guid: 590fcf8b673be481aba3b4520ab15fc9, type: 3}
+  minigamePrefab: {fileID: 9133732070887106167, guid: 8b995fdcc1aed487193e579b7ca7d54c, type: 3}
   extraTime: 0
   wasdKeys: {fileID: 704372724}
   arrowKeys: {fileID: 463571741}
