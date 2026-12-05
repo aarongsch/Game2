@@ -5,7 +5,7 @@ using TMPro;
 // TEMPORARY: shows the game values until Dev 2's HUD is ready. Delete in C1.
 // Test keys: K = house -10%, G = charge +3, O = clock +1 hour,
 // B = break a random spot, N = new ghost, H = new bonus item,
-// R = restart (only when paused or over)
+// L = lights out, R = restart (only when paused or over)
 public class DebugInfo : MonoBehaviour
 {
     public TextMeshProUGUI text;
@@ -19,6 +19,7 @@ public class DebugInfo : MonoBehaviour
 
         string info = game.ClockText + "   House " + game.HouseHealth.ToString("0") + "%   " + game.State;
         if (game.State == GameState.Won) info += " (" + game.Stars + " stars)";
+        if (LightsOutManager.Instance.IsDark) info += "   DARK";
         if (game.State == GameState.Lost) info += " (" + game.LoseReason + ")";
         if (!game.IsPlaying) info += "   R = restart";
 
@@ -43,6 +44,7 @@ public class DebugInfo : MonoBehaviour
         if (keyboard.bKey.wasPressedThisFrame) DamageManager.Instance.BreakSomething(null);
         if (keyboard.nKey.wasPressedThisFrame) GhostSpawner.Instance.SpawnGhost();
         if (keyboard.hKey.wasPressedThisFrame) BonusSpawner.Instance.SpawnBonus();
+        if (keyboard.lKey.wasPressedThisFrame) LightsOutManager.Instance.StartLightsOut();
         if (keyboard.rKey.wasPressedThisFrame && !game.IsPlaying) game.RestartNight();
     }
 }

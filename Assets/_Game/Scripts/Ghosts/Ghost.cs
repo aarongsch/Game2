@@ -57,11 +57,18 @@ public class Ghost : Interactable
         // No breaking while being exorcised
         if (isBeingExorcised) return;
 
+        // In the dark ghosts break things faster
+        float interval = GameManager.Instance.night.breakInterval;
+        if (IsDark()) interval = GameManager.Instance.night.breakIntervalDark;
+
+        // When it gets dark, a long wait gets cut short
+        if (breakTimer > interval) breakTimer = interval;
+
         breakTimer -= Time.deltaTime;
         if (breakTimer <= 0f)
         {
             DamageManager.Instance.BreakSomething(GetFloor());
-            breakTimer = GameManager.Instance.night.breakInterval;
+            breakTimer = interval;
         }
     }
 
@@ -72,9 +79,12 @@ public class Ghost : Interactable
         return base.GetFloor();
     }
 
-    // Only the exorcist, not during the minigame, not right after a failure
+    // Only the exorcist, not during the minigame, not right after a failure.
+    // In the dark only freeing the handyman works.
     public override bool CanInteract(PlayerController player)
     {
+        if (IsDark() && !IsPossessing) return false;
+
         return player.role == Role.Exorcist && !isBeingExorcised && retryTimer <= 0f;
     }
 
@@ -174,6 +184,11 @@ public class Ghost : Interactable
             if (player.role == Role.Handyman) return player;
         }
         return null;
+    }
+
+    bool IsDark()
+    {
+        return LightsOutManager.Instance != null && LightsOutManager.Instance.IsDark;
     }
 
     // Placeholder colours until the ghost art arrives
