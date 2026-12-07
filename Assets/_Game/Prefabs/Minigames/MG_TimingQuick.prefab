@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6017744645403684742, guid: b6a0d3a30745f43cc9f3959b9b49701e, type: 3}
       propertyPath: m_PresetInfoIsWorld
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6348689048446330615, guid: b6a0d3a30745f43cc9f3959b9b49701e, type: 3}
       propertyPath: m_Pivot.x

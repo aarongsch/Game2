@@ -155,7 +155,7 @@ Dev 2 hasn't started, so Dev 1 builds these on `main`, in the plan's order.
 
 - [x] Arrow Sequence (`ArrowSequenceMinigame`, `MG_ArrowSequence`): one big arrow at a time; after a right key it hides for `gapTime` (0.15 s, keys ignored), then the next random one appears (repeats allowed); 4–6 arrows, wrong key fails. Placeholder sprite `Art/UI/Arrow_Placeholder.png` (white, points up, turned in code).
 - [x] Timing Bar (`TimingBarMinigame`): marker moves back and forth, interact in the green zone = hit, outside = fail; after a hit the zone darkens and doesn't count again until the marker has left it (no mashing); keys ignored in the first frame (the interact key that started it). `MG_TimingBar` (exorcisms: 3 hits, 6 s, zone 0.2, speed 1.5, hit counter) and the prefab variant `MG_TimingQuick` (repairs: 1 hit, 3 s, zone 0.2, speed 1.8, counter hidden by code). The first-frame guard still needs a test in the house once the minigames are assigned.
-- [ ] Crank
+- [x] Crank (`CrankMinigame`, `MG_Crank`): Up, Right, Down, Left clockwise, 3 turns in 5 s; wrong keys don't count; handle turns smoothly (`handleSpeed` 900), `NextArrow` shows the next key, `TurnsText` counts full turns. `GetAngle` is duplicated in Arrow Sequence and Crank: merge it when the key icons come.
 - [ ] HUD
 - [ ] Doll room
 - [ ] Screens (StartScreen, pause, win and lose panels)
