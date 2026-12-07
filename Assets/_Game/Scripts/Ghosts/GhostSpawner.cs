@@ -24,7 +24,8 @@ public class GhostSpawner : MonoBehaviour
     void Start()
     {
         points = FindObjectsByType<GhostSpawnPoint>(FindObjectsSortMode.None);
-        spawnTimer = CurrentInterval();
+        // The first ghost comes earlier, so the night starts quickly
+        spawnTimer = GameManager.Instance.night.firstGhostDelay;
     }
 
     void Update()

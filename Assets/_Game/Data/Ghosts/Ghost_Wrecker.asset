@@ -15,6 +15,6 @@ MonoBehaviour:
   displayName: Wrecker
   type: 0
   sprite: {fileID: 0}
-  minigamePrefab: {fileID: 633225174023331828, guid: 590fcf8b673be481aba3b4520ab15fc9, type: 3}
+  minigamePrefab: {fileID: 679032016228365151, guid: 1d21b70f4079143609c643145aa5d078, type: 3}
   spawnWeight: 1
   effectAmount: 2

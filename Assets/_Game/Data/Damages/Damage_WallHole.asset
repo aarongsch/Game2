@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DamageData
   displayName: Wall hole
   requiredMaterial: {fileID: 11400000, guid: 9641bfa2f21be42589a82092318ae5d7, type: 2}
-  minigamePrefab: {fileID: 633225174023331828, guid: 590fcf8b673be481aba3b4520ab15fc9, type: 3}
+  minigamePrefab: {fileID: 6602909562396880214, guid: b6a0d3a30745f43cc9f3959b9b49701e, type: 3}
   drainPerSecond: 0.2
   failPenalty: 5
   weight: 1

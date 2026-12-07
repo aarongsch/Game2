@@ -14,13 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NightSettings
   displayName: Night 1
   nightLength: 300
+  oneStarHealth: 25
   twoStarHealth: 40
   threeStarHealth: 70
   maxPerItem: 5
   maxCharge: 10
   startCharge: 4
   chargePerExorcism: 3
-  spawnIntervalStart: 25
+  firstGhostDelay: 5
+  spawnIntervalStart: 20
   spawnIntervalEnd: 10
   breakInterval: 12
   breakIntervalDark: 6

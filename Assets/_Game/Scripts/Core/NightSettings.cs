@@ -10,8 +10,9 @@ public class NightSettings : ScriptableObject
     // Real seconds from 00:00 to 06:00
     public float nightLength = 300f;
     // Integrity (%) needed at 06:00 for 2 and for 3 stars
-    public float twoStarHealth = 40f;
-    public float threeStarHealth = 70f;
+    public float oneStarHealth = 25f;
+    public float twoStarHealth = 50f;
+    public float threeStarHealth = 75f;
 
     [Header("Inventory and backpack")]
     public int maxPerItem = 5;
@@ -21,8 +22,10 @@ public class NightSettings : ScriptableObject
     public int chargePerExorcism = 3;
 
     [Header("Ghosts")]
+    // Seconds until the first ghost appears
+    public float firstGhostDelay = 5f;
     // Seconds between new ghosts at the start and at the end of the night
-    public float spawnIntervalStart = 25f;
+    public float spawnIntervalStart = 20f;
     public float spawnIntervalEnd = 10f;
     // Seconds between two breaks of one ghost, in the light and in the dark
     public float breakInterval = 12f;
