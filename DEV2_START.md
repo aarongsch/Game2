@@ -99,7 +99,7 @@ float HouseHealth                  // 0 to 100
 string ClockText                   // "03:20"
 bool IsPlaying                     // false while paused or after the end
 GameState State                    // Playing, Paused, Won, Lost
-int Stars                          // 1 to 3 after a win
+int Stars                          // 0 to 3 after a win
 LoseReason LoseReason              // HouseCollapsed or DollEscaped
 void LoseGame(LoseReason reason)
 void PauseGame()  void ResumeGame()  void RestartNight()  void GoToMainMenu()

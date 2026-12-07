@@ -102,7 +102,8 @@ public class GameManager : MonoBehaviour
 
         if (HouseHealth >= night.threeStarHealth) Stars = 3;
         else if (HouseHealth >= night.twoStarHealth) Stars = 2;
-        else Stars = 1;
+        else if (HouseHealth >= night.oneStarHealth) Stars = 1;
+        else Stars = 0;
 
         // Freeze everything
         Time.timeScale = 0f;

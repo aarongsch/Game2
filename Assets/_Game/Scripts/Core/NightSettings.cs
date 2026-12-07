@@ -9,7 +9,7 @@ public class NightSettings : ScriptableObject
     public string displayName = "Night 1";
     // Real seconds from 00:00 to 06:00
     public float nightLength = 300f;
-    // Integrity (%) needed at 06:00 for 2 and for 3 stars
+    // Integrity (%) needed at 06:00 for 1, 2 and for 3 stars
     public float oneStarHealth = 25f;
     public float twoStarHealth = 50f;
     public float threeStarHealth = 75f;
