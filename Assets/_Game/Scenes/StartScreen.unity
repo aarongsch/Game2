@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 9838948}
   - component: {fileID: 9838947}
   - component: {fileID: 9838946}
+  - component: {fileID: 9838949}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -252,6 +253,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9838944}
   m_CullTransparentMesh: 1
+--- !u!114 &9838949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9838944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a272713b8da1e41d9915639ba95da8b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
+  hoverScale: 1.1
+  speed: 12
 --- !u!1 &175169622
 GameObject:
   m_ObjectHideFlags: 0
@@ -611,6 +626,7 @@ GameObject:
   - component: {fileID: 276829534}
   - component: {fileID: 276829533}
   - component: {fileID: 276829532}
+  - component: {fileID: 276829535}
   m_Layer: 5
   m_Name: HowToButton
   m_TagString: Untagged
@@ -732,6 +748,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 276829530}
   m_CullTransparentMesh: 1
+--- !u!114 &276829535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 276829530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a272713b8da1e41d9915639ba95da8b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
+  hoverScale: 1.1
+  speed: 12
 --- !u!1 &297699196
 GameObject:
   m_ObjectHideFlags: 0
@@ -881,6 +911,7 @@ GameObject:
   - component: {fileID: 413858973}
   - component: {fileID: 413858972}
   - component: {fileID: 413858971}
+  - component: {fileID: 413858974}
   m_Layer: 5
   m_Name: PlayButton
   m_TagString: Untagged
@@ -1002,6 +1033,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 413858969}
   m_CullTransparentMesh: 1
+--- !u!114 &413858974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413858969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a272713b8da1e41d9915639ba95da8b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
+  hoverScale: 1.1
+  speed: 12
 --- !u!1 &437897028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2567,6 +2612,7 @@ GameObject:
   - component: {fileID: 1337513146}
   - component: {fileID: 1337513145}
   - component: {fileID: 1337513144}
+  - component: {fileID: 1337513147}
   m_Layer: 5
   m_Name: QuitButton
   m_TagString: Untagged
@@ -2688,6 +2734,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1337513142}
   m_CullTransparentMesh: 1
+--- !u!114 &1337513147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1337513142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a272713b8da1e41d9915639ba95da8b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
+  hoverScale: 1.1
+  speed: 12
 --- !u!1 &1464825919
 GameObject:
   m_ObjectHideFlags: 0

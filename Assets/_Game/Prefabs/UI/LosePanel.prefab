@@ -562,6 +562,7 @@ GameObject:
   - component: {fileID: 1452105811578290075}
   - component: {fileID: 5960574891529750158}
   - component: {fileID: 2985780904553391864}
+  - component: {fileID: 4047616527765158550}
   m_Layer: 5
   m_Name: MenuButton
   m_TagString: Untagged
@@ -683,6 +684,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &4047616527765158550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4870350967723176196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a272713b8da1e41d9915639ba95da8b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
+  hoverScale: 1.1
+  speed: 12
 --- !u!1 &4911388671974755941
 GameObject:
   m_ObjectHideFlags: 0
@@ -1047,6 +1062,7 @@ GameObject:
   - component: {fileID: 6988072769105203913}
   - component: {fileID: 2846206504166825910}
   - component: {fileID: 7129982752962871748}
+  - component: {fileID: 2521127957805963897}
   m_Layer: 5
   m_Name: RetryButton
   m_TagString: Untagged
@@ -1168,3 +1184,17 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2521127957805963897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9104548906758244550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a272713b8da1e41d9915639ba95da8b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
+  hoverScale: 1.1
+  speed: 12
