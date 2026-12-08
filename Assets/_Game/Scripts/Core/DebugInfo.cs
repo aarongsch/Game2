@@ -5,7 +5,7 @@ using TMPro;
 // TEMPORARY: shows the game values until Dev 2's HUD is ready. Delete in C1.
 // Test keys: K = house -10%, G = charge +3, O = clock +1 hour,
 // B = break a random spot, N = new ghost, H = new bonus item,
-// L = lights out, R = restart (only when paused or over)
+// L = lights out, U = doll +20 s, R = restart (only when paused or over)
 public class DebugInfo : MonoBehaviour
 {
     public TextMeshProUGUI text;
@@ -24,6 +24,8 @@ public class DebugInfo : MonoBehaviour
         if (!game.IsPlaying) info += "   R = restart";
 
         info += "\nCharge " + Backpack.Instance.Charge + " / " + Backpack.Instance.MaxCharge;
+
+        if (DollRoom.Instance != null) info += "\nDoll " + DollRoom.Instance.Timer.ToString("0") + " s";
 
         foreach (ItemData item in items)
         {
@@ -45,6 +47,7 @@ public class DebugInfo : MonoBehaviour
         if (keyboard.nKey.wasPressedThisFrame) GhostSpawner.Instance.SpawnGhost();
         if (keyboard.hKey.wasPressedThisFrame) BonusSpawner.Instance.SpawnBonus();
         if (keyboard.lKey.wasPressedThisFrame) LightsOutManager.Instance.StartLightsOut();
+        if (keyboard.uKey.wasPressedThisFrame && DollRoom.Instance != null) DollRoom.Instance.AddTime(20f);
         if (keyboard.rKey.wasPressedThisFrame && !game.IsPlaying) game.RestartNight();
     }
 }
