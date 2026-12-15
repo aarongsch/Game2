@@ -48,12 +48,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b474f030d01246d5b01f7210cb76e22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DollRoom
-  interactRange: 1
+  interactRange: 1.6
   firstMusicTime: 20
   secondMusicTime: 40
   firstKnockTime: 50
   knockPause: 5
-  showTime: 1.5
+  showTime: 3
   stages:
   - {fileID: 6677839323321568302}
   - {fileID: 6664199214786476286}
