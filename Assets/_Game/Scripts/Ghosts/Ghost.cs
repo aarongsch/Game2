@@ -8,6 +8,9 @@ public class Ghost : Interactable
 {
     public SpriteRenderer spriteRenderer;
 
+    // Seconds the Possessor needs to fly into the handyman
+    public float flyTime = 1.2f;
+
     [Header("Sounds")]
     public AudioClip exorcisedSound;
     public AudioClip failSound;
@@ -25,6 +28,10 @@ public class Ghost : Interactable
     GhostSpawnPoint spawnPoint;
     // The handyman this ghost is inside, or null
     PlayerController possessedPlayer;
+    // The handyman this ghost is flying to, or null
+    PlayerController flyTarget;
+    Vector3 flyStart;
+    float flyTimer;
     // Seconds until the next break
     float breakTimer;
     // Seconds until the exorcist may try again after a failure
@@ -51,6 +58,13 @@ public class Ghost : Interactable
         if (IsPossessing)
         {
             transform.position = possessedPlayer.transform.position;
+            return;
+        }
+        
+        // On the way to the handyman
+        if (flyTarget != null)
+        {
+            Fly();
             return;
         }
 
@@ -83,6 +97,8 @@ public class Ghost : Interactable
     // In the dark only freeing the handyman works.
     public override bool CanInteract(PlayerController player)
     {
+        // Not while it flies to the handyman
+        if (flyTarget != null) return false;
         if (IsDark() && !IsPossessing) return false;
 
         return player.role == Role.Exorcist && !isBeingExorcised && retryTimer <= 0f;
@@ -157,8 +173,34 @@ public class Ghost : Interactable
             PlayerController handyman = FindHandyman();
 
             // Only one possession at a time
-            if (handyman != null && !handyman.IsPossessed) Possess(handyman);
+            if (handyman != null && !handyman.IsPossessed) StartFlying(handyman);
         }
+    }
+
+    void StartFlying(PlayerController handyman)
+    {
+        flyTarget = handyman;
+        flyStart = transform.position;
+        flyTimer = 0f;
+    }
+
+    // Moves towards the handyman, slow at first, then faster
+    void Fly()
+    {
+        flyTimer += Time.deltaTime;
+
+        // 0 = start, 1 = arrived
+        float t = Mathf.Clamp01(flyTimer / flyTime);
+        transform.position = Vector3.Lerp(flyStart, flyTarget.transform.position, t * t);
+
+        if (t < 1f) return;
+
+        PlayerController handyman = flyTarget;
+        flyTarget = null;
+
+        // Another ghost was faster: go back to the room
+        if (handyman.IsPossessed) transform.position = flyStart;
+        else Possess(handyman);
     }
 
     // Flies into the handyman: he can't move, his repair fails, the room is free again

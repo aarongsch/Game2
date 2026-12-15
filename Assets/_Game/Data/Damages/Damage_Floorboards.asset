@@ -18,4 +18,4 @@ MonoBehaviour:
   drainPerSecond: 0.2
   failPenalty: 5
   weight: 1
-  breakSound: {fileID: 0}
+  breakSound: {fileID: 8300000, guid: 19e626f7aeed14c349ce48f7639fa4ba, type: 3}

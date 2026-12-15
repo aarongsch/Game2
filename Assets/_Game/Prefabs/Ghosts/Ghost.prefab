@@ -47,9 +47,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ghost
   interactRange: 1
   spriteRenderer: {fileID: 2141286103064492696}
-  exorcisedSound: {fileID: 0}
-  failSound: {fileID: 0}
-  possessSound: {fileID: 0}
+  flyTime: 1.5
+  exorcisedSound: {fileID: 8300000, guid: 6aecfa32cfa802942a210ab51ec4b92e, type: 3}
+  failSound: {fileID: 8300000, guid: 000b9508dcb73c948baf4a707d39e488, type: 3}
+  possessSound: {fileID: 8300000, guid: ce19990bc5c62524894e3507f0171600, type: 3}
 --- !u!1 &3852455346959530094
 GameObject:
   m_ObjectHideFlags: 0

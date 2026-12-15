@@ -7,6 +7,8 @@ public class AudioManager : MonoBehaviour
 
     // Starts by itself if set
     public AudioClip music;
+    // Click sound of all buttons
+    public AudioClip buttonSound;
     [Range(0f, 1f)] public float musicVolume = 0.5f;
     [Range(0f, 1f)] public float sfxVolume = 1f;
 
@@ -55,5 +57,21 @@ public class AudioManager : MonoBehaviour
     public void StopMusic()
     {
         musicSource.Stop();
+    }
+
+    // The click needs its own object that stays alive when a new scene loads.
+    // Otherwise "Play" would cut the sound off.
+    public void PlayButtonSound()
+    {
+        if (buttonSound == null) return;
+
+        GameObject soundObject = new GameObject("ButtonSound");
+        DontDestroyOnLoad(soundObject);
+
+        AudioSource source = soundObject.AddComponent<AudioSource>();
+        source.PlayOneShot(buttonSound, sfxVolume);
+
+        // Remove it when the sound is over
+        Destroy(soundObject, buttonSound.length);
     }
 }

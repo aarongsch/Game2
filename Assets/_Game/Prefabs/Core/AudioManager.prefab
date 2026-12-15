@@ -45,5 +45,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   music: {fileID: 0}
+  buttonSound: {fileID: 8300000, guid: 7493831966d325e419bba31d05ef86a8, type: 3}
   musicVolume: 0.5
   sfxVolume: 1

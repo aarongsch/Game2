@@ -1,54 +1,51 @@
 using UnityEngine;
 
-// The doll room on the top floor. The longer nobody checks on the doll,
-// the louder it gets. If nobody opens the door in time, the doll gets out
-// and the night is lost. Both players can open the door.
+// The doll room in the attic. If nobody checks the door for too long,
+// the doll plays music, then knocks and bends the door more and more,
+// then breaks out and the night is lost. Both players can check the door.
 public class DollRoom : Interactable
 {
     public static DollRoom Instance { get; private set; }
 
     [Header("Times (seconds since the last check)")]
-    public float rumbleTime = 20f;
-    public float footstepsTime = 40f;
-    public float scratchTime = 60f;
-    public float escapeTime = 65f;
+    public float firstMusicTime = 20f;
+    public float secondMusicTime = 40f;
+    public float firstKnockTime = 50f;
+    // Seconds between two knocks, and between the last knock and the escape
+    public float knockPause = 5f;
+    // How long the players see the doll before the game is over
+    public float showTime = 3f;
 
-    [Header("Opening the door")]
-    // How long the players see the doll
-    public float showTime = 1.5f;
-    // How long the room flickers before the door closes
-    public float flickerTime = 0.3f;
-
-    [Header("Parts")]
-    // The closed door. Hidden while the door is open.
-    public GameObject door;
-    // The room behind the door. Only shown while the door is open.
-    public GameObject roomInside;
-    // The doll in its 4 positions: 0 sitting, 1 moving, 2 at the door, 3 outside
-    public GameObject[] dollStages;
-    // How far (in units) the door shakes when the doll scratches
-    public float shakeAmount = 0.05f;
+    [Header("Pictures")]
+    // One picture per knock, the last one is the doll breaking out
+    public GameObject[] stages;
+    // How far (in units) and how long (in seconds) the door shakes after a knock
+    public float shakeAmount = 0.03f;
+    public float shakeTime = 1.2f;
 
     [Header("Sounds")]
-    public AudioClip rumbleSound;
-    public AudioClip footstepsSound;
-    public AudioClip scratchSound;
-    public AudioClip openSound;
+    public AudioClip musicSound;
+    public AudioClip knockSound;
     public AudioClip escapeSound;
-    // The sound of the current level is played again every few seconds
-    public float soundRepeat = 3f;
+    // Played when a player checks the door
+    public AudioClip checkSound;
 
     // Seconds since the last check
     public float Timer { get; private set; }
 
-    // 0 = quiet, 1 = rumbling, 2 = footsteps, 3 = scratching, 4 = out
-    int lastLevel;
-    float soundTimer;
+    // How often the music has played since the last check
+    int musicCount;
+    // 0 = normal door, 1 = first picture, 2 = second picture ...
+    int stage;
+    float shakeTimer;
 
-    bool isOpen;
-    // Counts down while the door is open
-    float openTimer;
-    Vector3 doorStartPosition;
+    // True when the doll has broken out
+    bool isOut;
+    // Counts down until the game is over
+    float outTimer;
+
+    // Where the pictures are when they don't shake
+    Vector3 startPosition;
 
     void Awake()
     {
@@ -57,152 +54,119 @@ public class DollRoom : Interactable
 
     void Start()
     {
-        doorStartPosition = door.transform.localPosition;
-        CloseDoor();
+        startPosition = stages[0].transform.localPosition;
+        ShowStage(0);
     }
 
     void Update()
     {
         if (!GameManager.Instance.IsPlaying) return;
 
-        // While the door is open the timer doesn't run
-        if (isOpen)
+        // The doll is out: show it for a moment, then the night is lost
+        if (isOut)
         {
-            UpdateOpenDoor();
+            outTimer -= Time.deltaTime;
+            if (outTimer <= 0f) GameManager.Instance.LoseGame(LoseReason.DollEscaped);
             return;
         }
 
         Timer += Time.deltaTime;
-        int level = GetLevel();
 
-        if (level >= 4)
+        // Time for the music?
+        int newMusicCount = GetMusicCount();
+        if (newMusicCount > musicCount)
         {
-            Escape();
-            return;
+            musicCount = newMusicCount;
+            AudioManager.Instance.PlaySFX(musicSound);
         }
 
-        // A new level: play its sound right away
-        if (level != lastLevel)
+        // Time for the next knock?
+        int newStage = GetStage();
+        if (newStage > stage)
         {
-            lastLevel = level;
-            soundTimer = 0f;
+            ShowStage(newStage);
+
+            // The last picture: the doll breaks out
+            if (stage == stages.Length)
+            {
+                BreakOut();
+                return;
+            }
+
+            AudioManager.Instance.PlaySFX(knockSound);
+            shakeTimer = shakeTime;
         }
 
-        // Then play it again every few seconds
-        soundTimer -= Time.deltaTime;
-        if (soundTimer <= 0f)
-        {
-            PlayLevelSound(level);
-            soundTimer = soundRepeat;
-        }
-
-        // Scratching: the door shakes left and right
-        if (level == 3)
-        {
-            float offset = Random.Range(-shakeAmount, shakeAmount);
-            door.transform.localPosition = doorStartPosition + new Vector3(offset, 0f, 0f);
-        }
+        if (shakeTimer > 0f) Shake();
     }
 
-    // Both players can open the door, but not while it is already open
+    // Both players can check the door, but not when it is too late
     public override bool CanInteract(PlayerController player)
     {
-        return !isOpen;
+        return !isOut;
     }
 
+    // Everything starts again from 0
     public override void Interact(PlayerController player)
     {
-        isOpen = true;
-        openTimer = showTime + flickerTime;
-
-        door.transform.localPosition = doorStartPosition;
-        door.SetActive(false);
-        roomInside.SetActive(true);
-
-        // Show where the doll is right now
-        ShowDoll(GetDollStage(GetLevel()));
-        AudioManager.Instance.PlaySFX(openSound);
+        Timer = 0f;
+        musicCount = 0;
+        shakeTimer = 0f;
+        ShowStage(0);
+        AudioManager.Instance.PlaySFX(checkSound);
     }
 
     // Test only (DebugInfo key U): pretend more time has passed
     public void AddTime(float seconds)
     {
-        if (!isOpen) Timer += seconds;
+        if (!isOut) Timer += seconds;
     }
 
-    void UpdateOpenDoor()
+    void BreakOut()
     {
-        openTimer -= Time.deltaTime;
-
-        if (openTimer <= 0f)
-        {
-            CloseDoor();
-            return;
-        }
-
-        // The last part: the room flickers, and the doll sits again
-        if (openTimer <= flickerTime)
-        {
-            // On and off every 0.05 seconds
-            bool visible = (int)(openTimer / 0.05f) % 2 == 0;
-            roomInside.SetActive(visible);
-
-            if (visible) ShowDoll(0);
-            else ShowDoll(-1);
-        }
-    }
-
-    void CloseDoor()
-    {
-        isOpen = false;
-        Timer = 0f;
-        lastLevel = 0;
-
-        door.SetActive(true);
-        roomInside.SetActive(false);
-        ShowDoll(-1);
-    }
-
-    void Escape()
-    {
-        door.transform.localPosition = doorStartPosition;
-        ShowDoll(3);
+        isOut = true;
+        outTimer = showTime;
         AudioManager.Instance.PlaySFX(escapeSound);
-        GameManager.Instance.LoseGame(LoseReason.DollEscaped);
     }
 
-    // 0 = quiet, 1 = rumbling, 2 = footsteps, 3 = scratching, 4 = out
-    int GetLevel()
+    // Moves the current picture a little left and right
+    void Shake()
     {
-        if (Timer >= escapeTime) return 4;
-        if (Timer >= scratchTime) return 3;
-        if (Timer >= footstepsTime) return 2;
-        if (Timer >= rumbleTime) return 1;
+        shakeTimer -= Time.deltaTime;
+
+        float offset = Random.Range(-shakeAmount, shakeAmount);
+        // Done: back to the exact position
+        if (shakeTimer <= 0f) offset = 0f;
+
+        stages[stage - 1].transform.localPosition = startPosition + new Vector3(offset, 0f, 0f);
+    }
+
+    // How often the music should have played by now
+    int GetMusicCount()
+    {
+        if (Timer >= secondMusicTime) return 2;
+        if (Timer >= firstMusicTime) return 1;
         return 0;
     }
 
-    // Which doll picture fits a level: 0 sitting, 1 moving, 2 at the door, 3 outside
-    int GetDollStage(int level)
+    // Which picture belongs to this time. 0 = none.
+    int GetStage()
     {
-        if (level >= 4) return 3;
-        if (level == 3) return 2;
-        if (level == 2) return 1;
-        return 0;
+        if (Timer < firstKnockTime) return 0;
+
+        int number = 1 + (int)((Timer - firstKnockTime) / knockPause);
+        return Mathf.Min(number, stages.Length);
     }
 
-    void PlayLevelSound(int level)
+    // Shows one picture and hides the others. 0 hides all.
+    void ShowStage(int newStage)
     {
-        if (level == 1) AudioManager.Instance.PlaySFX(rumbleSound);
-        if (level == 2) AudioManager.Instance.PlaySFX(footstepsSound);
-        if (level == 3) AudioManager.Instance.PlaySFX(scratchSound);
-    }
+        stage = newStage;
 
-    // Shows one doll picture and hides the others. -1 = hide all.
-    void ShowDoll(int stage)
-    {
-        for (int i = 0; i < dollStages.Length; i++)
+        for (int i = 0; i < stages.Length; i++)
         {
-            dollStages[i].SetActive(i == stage);
+            stages[i].SetActive(i == stage - 1);
+            stages[i].transform.localPosition = startPosition;
         }
     }
 }

@@ -22,6 +22,8 @@ public class DamageSpot : Interactable
 
     [Header("Sounds")]
     public AudioClip repairSound;
+    // Played when the repair minigame was lost
+    public AudioClip failSound;
     // Played when the handyman doesn't have the material
     public AudioClip missingSound;
 
@@ -107,6 +109,7 @@ public class DamageSpot : Interactable
         {
             // Failed: the material is kept, the house loses a fixed amount
             GameManager.Instance.DamageHouse(data.failPenalty);
+            AudioManager.Instance.PlaySFX(failSound);
         }
     }
 

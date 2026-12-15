@@ -2304,8 +2304,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bd9fdb97e616d430480fa095e459fcde, type: 2}
   - {fileID: 11400000, guid: d949a082ae24b40fc9e600a8ee5691f4, type: 2}
   - {fileID: 11400000, guid: 177eb233bf3b2401c9de09007ee2b7c6, type: 2}
-  craftSound: {fileID: 0}
-  failSound: {fileID: 0}
+  craftSound: {fileID: 8300000, guid: 54705c453e02504478a35a1f28d93de4, type: 3}
+  failSound: {fileID: 8300000, guid: 7493831966d325e419bba31d05ef86a8, type: 3}
 --- !u!114 &1339053155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2335,6 +2335,8 @@ MonoBehaviour:
   pausePanel: {fileID: 17142955}
   winPanel: {fileID: 2990589478672924353}
   losePanel: {fileID: 7590731340595581238}
+  winSound: {fileID: 8300000, guid: 0c1b03c64a7be08468944c392451208b, type: 3}
+  loseSound: {fileID: 8300000, guid: da2f71ed0708ad749bd5d5437eeeb3b3, type: 3}
 --- !u!4 &1339053157
 Transform:
   m_ObjectHideFlags: 0
@@ -2380,7 +2382,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b4a833e1463434ce8ab8d2520a8fa35f, type: 2}
   - {fileID: 11400000, guid: 527f6bd8ad2344c04aa66315e735211e, type: 2}
   - {fileID: 11400000, guid: 7dd887bdddf31434ebee5ad90ef785e0, type: 2}
-  spawnSound: {fileID: 0}
+  spawnSound: {fileID: 8300000, guid: ce8bd65a9ccfd764cbfb9b60ab9b8d62, type: 3}
 --- !u!114 &1339053160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2419,8 +2421,8 @@ MonoBehaviour:
   electricalBox: {fileID: 1937895400}
   darkIntensity: 0.15
   fadeSpeed: 2
-  lightsOutSound: {fileID: 0}
-  lightsOnSound: {fileID: 0}
+  lightsOutSound: {fileID: 8300000, guid: e2958c487a5b2aa4b8d93622937765c2, type: 3}
+  lightsOnSound: {fileID: 8300000, guid: e2958c487a5b2aa4b8d93622937765c2, type: 3}
 --- !u!4 &1455208071 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 935976243774939850, guid: a0c20513538774bcd84d81a978f76a26, type: 3}
@@ -4769,11 +4771,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6296913683380682613, guid: fda75f129038b40399231dc1f87a7f3d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6296913683380682613, guid: fda75f129038b40399231dc1f87a7f3d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6296913683380682613, guid: fda75f129038b40399231dc1f87a7f3d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5017,6 +5019,10 @@ PrefabInstance:
       propertyPath: music
       value: 
       objectReference: {fileID: 8300000, guid: 0a0073312c452c04a8406c565cf42df0, type: 3}
+    - target: {fileID: 9187829412297164269, guid: 6ca3248005b8b49e391f2fcbb9bed4f3, type: 3}
+      propertyPath: sfxVolume
+      value: 0.75
+      objectReference: {fileID: 0}
     - target: {fileID: 9187829412297164269, guid: 6ca3248005b8b49e391f2fcbb9bed4f3, type: 3}
       propertyPath: musicVolume
       value: 0.2

@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 // Makes a button a bit bigger while it is selected with the keyboard
 // or the mouse is over it. Uses unscaled time, so it also works on the
 // pause, win and lose panels, where the game is frozen.
-public class ButtonHoverScale : MonoBehaviour, ISelectHandler, IDeselectHandler, IPointerEnterHandler, IPointerExitHandler
+public class ButtonHoverScale : MonoBehaviour, ISelectHandler, IDeselectHandler, IPointerEnterHandler, IPointerExitHandler, ISubmitHandler, IPointerClickHandler
 {
     // Size while selected (1 = normal)
     public float hoverScale = 1.1f;
@@ -41,4 +41,12 @@ public class ButtonHoverScale : MonoBehaviour, ISelectHandler, IDeselectHandler,
     public void OnDeselect(BaseEventData eventData) { selected = false; }
     public void OnPointerEnter(PointerEventData eventData) { hovered = true; }
     public void OnPointerExit(PointerEventData eventData) { hovered = false; }
+    // Pressed with Enter or clicked with the mouse
+    public void OnSubmit(BaseEventData eventData) { PlayClick(); }
+    public void OnPointerClick(PointerEventData eventData) { PlayClick(); }
+
+    void PlayClick()
+    {
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayButtonSound();
+    }
 }

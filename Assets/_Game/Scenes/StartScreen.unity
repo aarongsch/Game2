@@ -1246,7 +1246,7 @@ MonoBehaviour:
     Arrow keys: walk
 
     Enter or Right Ctrl: repair,
-    open the doll room'
+    check the doll''s door'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2094,8 +2094,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: '<b>The doll</b>
 
-    Look into the doll room on the top floor often. If
-    nobody looks for too long, the doll gets out.'
+    Check the doll''s door in the attic often. If nobody
+    comes for too long, the doll gets out.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3522,7 +3522,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>Exorcist</b>\nWASD: walk\nE: exorcise, open the doll room\n1\u20135:
+  m_text: "<b>Exorcist</b>\nWASD: walk\nE: exorcise, check the doll's door\n1\u20135:
     craft materials"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

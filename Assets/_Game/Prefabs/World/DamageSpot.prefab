@@ -449,8 +449,9 @@ MonoBehaviour:
   bubble: {fileID: 2730696344405026042}
   bubbleIcon: {fileID: 1135650000796462770}
   bubbleText: {fileID: 6226433553277423526}
-  repairSound: {fileID: 0}
-  missingSound: {fileID: 0}
+  repairSound: {fileID: 8300000, guid: 7851de0940a9a4e35ba0717cd9cd2478, type: 3}
+  failSound: {fileID: 8300000, guid: f7851b590dfebdd43b66404a5d0c7ef1, type: 3}
+  missingSound: {fileID: 8300000, guid: 7493831966d325e419bba31d05ef86a8, type: 3}
 --- !u!1 &5882345907885779797
 GameObject:
   m_ObjectHideFlags: 0

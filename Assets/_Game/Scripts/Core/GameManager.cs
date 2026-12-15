@@ -24,6 +24,10 @@ public class GameManager : MonoBehaviour
     public GameObject winPanel;
     public GameObject losePanel;
 
+    [Header("Sounds")]
+    public AudioClip winSound;
+    public AudioClip loseSound;
+
     public GameState State { get; private set; }
     public float HouseHealth { get; private set; }
     public int Stars { get; private set; }
@@ -108,6 +112,7 @@ public class GameManager : MonoBehaviour
         // Freeze everything
         Time.timeScale = 0f;
         AudioManager.Instance.StopMusic();
+        AudioManager.Instance.PlaySFX(winSound);
         ShowPanel(winPanel);
         Debug.Log("Night won with " + Stars + " stars");
     }
@@ -121,6 +126,7 @@ public class GameManager : MonoBehaviour
         LoseReason = reason;
         Time.timeScale = 0f;
         AudioManager.Instance.StopMusic();
+        AudioManager.Instance.PlaySFX(loseSound);
         ShowPanel(losePanel);
         Debug.Log("Night lost: " + reason);
     }

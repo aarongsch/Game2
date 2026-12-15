@@ -138,4 +138,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BonusPickup
   spriteRenderer: {fileID: 6609847676113096018}
   pickupRange: 0.5
-  pickupSound: {fileID: 0}
+  pickupSound: {fileID: 8300000, guid: d265e778a7127864ba204703ccc1153b, type: 3}
