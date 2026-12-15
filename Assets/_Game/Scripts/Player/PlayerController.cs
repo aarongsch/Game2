@@ -13,6 +13,8 @@ public class PlayerController : MonoBehaviour
     [Header("Movement")]
     public float moveSpeed = 4f;
     public Floor startFloor;
+    // How fast the player walks on the stairs
+    public float climbSpeed = 3f;
 
     [Header("References")]
     // The sprite that turns left and right (on the Visual child)
@@ -28,6 +30,12 @@ public class PlayerController : MonoBehaviour
     
     // All staircases in the scene
     Staircase[] staircases;
+    // Walking on the stairs: first to the start of the stairs, then along them to the end
+    bool isClimbing;
+    bool reachedStairsStart;
+    Vector3 stairsStart;
+    Vector3 stairsEnd;
+    Floor stairsTargetFloor;
 
     // The minigame this player plays right now, and who wants the result
     Minigame currentMinigame;
@@ -52,11 +60,23 @@ public class PlayerController : MonoBehaviour
         // No moving while paused or after the night is over
         if (GameManager.Instance != null && !GameManager.Instance.IsPlaying) return;
 
+        // On the stairs: keep walking until the end, even when possessed,
+        // so nobody gets stuck halfway
+        if (isClimbing)
+        {
+            Climb();
+            return;
+        }
+
         // No moving while playing a minigame or while possessed
         if (IsBusy || IsPossessed) return;
 
         Walk();
         UseStairs();
+
+        // Just stepped on the stairs: no interacting anymore
+        if (isClimbing) return;
+
         TryInteract();
     }
 
@@ -90,8 +110,7 @@ public class PlayerController : MonoBehaviour
             {
                 if (Mathf.Abs(x - stairs.bottomPoint.position.x) <= stairs.useDistance)
                 {
-                    CurrentFloor = stairs.upperFloor;
-                    SetPosition(stairs.topPoint.position.x);
+                    StartClimbing(stairs.bottomPoint.position, stairs.topPoint.position, stairs.upperFloor);
                     return;
                 }
             }
@@ -101,11 +120,49 @@ public class PlayerController : MonoBehaviour
             {
                 if (Mathf.Abs(x - stairs.topPoint.position.x) <= stairs.useDistance)
                 {
-                    CurrentFloor = stairs.lowerFloor;
-                    SetPosition(stairs.bottomPoint.position.x);
+                    StartClimbing(stairs.topPoint.position, stairs.bottomPoint.position, stairs.lowerFloor);
                     return;
                 }
             }
+        }
+    }
+
+    // Starts walking along the stairs, from start to end
+    void StartClimbing(Vector3 start, Vector3 end, Floor targetFloor)
+    {
+        isClimbing = true;
+        reachedStairsStart = false;
+        stairsStart = start;
+        stairsEnd = end;
+        stairsTargetFloor = targetFloor;
+    }
+
+    // Moves a bit along the stairs every frame
+    void Climb()
+    {
+        // First walk to the start of the stairs, then to the end
+        Vector3 target = stairsStart;
+        if (reachedStairsStart) target = stairsEnd;
+
+        // Face the walking direction (on a ladder X stays the same, so nothing changes)
+        if (target.x < transform.position.x) spriteRenderer.flipX = true;
+        if (target.x > transform.position.x) spriteRenderer.flipX = false;
+
+        transform.position = Vector3.MoveTowards(transform.position, target, climbSpeed * Time.deltaTime);
+
+        // Not there yet
+        if (transform.position != target) return;
+
+        if (!reachedStairsStart)
+        {
+            reachedStairsStart = true;
+        }
+        else
+        {
+            // Arrived: now we are on the new floor
+            isClimbing = false;
+            CurrentFloor = stairsTargetFloor;
+            SetPosition(stairsEnd.x);
         }
     }
 
