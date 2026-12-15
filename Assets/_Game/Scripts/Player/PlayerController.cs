@@ -248,6 +248,6 @@ public class PlayerController : MonoBehaviour
     // Moves the player to this X, with the feet on the current floor
     void SetPosition(float x)
     {
-        transform.position = new Vector3(x, CurrentFloor.transform.position.y, 0f);
+        transform.position = new Vector3(x, CurrentFloor.GetHeight(x), 0f);
     }
 }
