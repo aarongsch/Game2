@@ -31,6 +31,12 @@ public class AudioManager : MonoBehaviour
         if (music != null) PlayMusic(music);
     }
 
+    void Update()
+    {
+        // So the volume can be changed while the game runs
+        musicSource.volume = musicVolume;
+    }
+
     public void PlaySFX(AudioClip clip)
     {
         // No sound yet? Then do nothing.
@@ -44,5 +50,10 @@ public class AudioManager : MonoBehaviour
         musicSource.clip = clip;
         musicSource.volume = musicVolume;
         musicSource.Play();
+    }
+
+    public void StopMusic()
+    {
+        musicSource.Stop();
     }
 }

@@ -107,6 +107,7 @@ public class GameManager : MonoBehaviour
 
         // Freeze everything
         Time.timeScale = 0f;
+        AudioManager.Instance.StopMusic();
         ShowPanel(winPanel);
         Debug.Log("Night won with " + Stars + " stars");
     }
@@ -119,6 +120,7 @@ public class GameManager : MonoBehaviour
         State = GameState.Lost;
         LoseReason = reason;
         Time.timeScale = 0f;
+        AudioManager.Instance.StopMusic();
         ShowPanel(losePanel);
         Debug.Log("Night lost: " + reason);
     }
