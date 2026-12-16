@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 // Minigame: one random arrow at a time. Press it with your own
@@ -14,6 +15,13 @@ public class ArrowSequenceMinigame : Minigame
     public float gapTime = 0.15f;
     // The one arrow image. Its sprite points UP; the script turns it.
     public Image arrowImage;
+
+    [Header("Letter keys for the exorcist (optional)")]
+    // Empty = the exorcist sees arrows too
+    public Sprite keyW;
+    public Sprite keyA;
+    public Sprite keyS;
+    public Sprite keyD;
 
     // How many arrows this time, and how many are done
     int arrowsNeeded;
@@ -77,8 +85,34 @@ public class ArrowSequenceMinigame : Minigame
     void ShowNextArrow()
     {
         currentArrow = RandomDirection();
-        arrowImage.rectTransform.localEulerAngles = new Vector3(0f, 0f, GetAngle(currentArrow));
+        ShowKey(currentArrow);
         arrowImage.enabled = true;
+    }
+    
+    // Shows a letter key to the WASD player and a turned arrow to the other one
+    void ShowKey(Direction direction)
+    {
+        Sprite letter = null;
+        if (keys.up == Key.W) letter = GetLetter(direction);
+
+        if (letter != null)
+        {
+            // Letters are never turned
+            arrowImage.sprite = letter;
+            arrowImage.rectTransform.localEulerAngles = Vector3.zero;
+        }
+        else
+        {
+            arrowImage.rectTransform.localEulerAngles = new Vector3(0f, 0f, GetAngle(direction));
+        }
+    }
+
+    Sprite GetLetter(Direction direction)
+    {
+        if (direction == Direction.Up) return keyW;
+        if (direction == Direction.Left) return keyA;
+        if (direction == Direction.Down) return keyS;
+        return keyD;
     }
 
     Direction RandomDirection()

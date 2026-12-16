@@ -257,10 +257,15 @@ MonoBehaviour:
   stars: []
   starOnColor: {r: 1, g: 0.85, b: 0.2, a: 1}
   starOffColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
+  starOnSprite: {fileID: 0}
+  starOffSprite: {fileID: 0}
   healthText: {fileID: 0}
   reasonText: {fileID: 8365442459342400580}
   houseCollapsedText: The house collapsed!
   dollEscapedText: The doll got out!
+  background: {fileID: 8619094793490830479}
+  houseCollapsedPicture: {fileID: 0}
+  dollEscapedPicture: {fileID: 0}
 --- !u!114 &8764328943361337926
 MonoBehaviour:
   m_ObjectHideFlags: 0

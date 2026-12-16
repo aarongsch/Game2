@@ -29,6 +29,7 @@ public class StartMenu : MonoBehaviour
 
     public void Play()
     {
+        GameManager.ResetNights();
         SceneManager.LoadScene(gameScene);
     }
 

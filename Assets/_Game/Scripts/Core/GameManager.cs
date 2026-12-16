@@ -14,7 +14,9 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    // Balancing values for this night
+    // All nights in order, from easy to hard
+    public NightSettings[] nights;
+    // Balancing values for this night (set by the script from the list above)
     public NightSettings night;
     // Scene that "Main menu" loads
     public string mainMenuScene = "StartScreen";
@@ -60,9 +62,19 @@ public class GameManager : MonoBehaviour
     // Real seconds since the night started
     float nightTimer;
 
+    // Which night is played: 0 = night 1. Static = it survives loading a scene.
+    static int nightIndex;
+
+    // Is there another night after this one?
+    public bool HasNextNight
+    {
+        get { return nightIndex < nights.Length - 1; }
+    }
+
     void Awake()
     {
         Instance = this;
+        if (nights.Length > 0) night = nights[nightIndex];
         // In case the last scene ended while paused
         Time.timeScale = 1f;
         State = GameState.Playing;
@@ -153,6 +165,19 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    // Loads the scene again with the next night
+    public void NextNight()
+    {
+        if (HasNextNight) nightIndex++;
+        RestartNight();
+    }
+
+    // Called by the start screen: Play always begins with night 1
+    public static void ResetNights()
+    {
+        nightIndex = 0;
     }
 
     public void GoToMainMenu()

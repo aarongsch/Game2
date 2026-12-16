@@ -12,6 +12,8 @@ public class HUD : MonoBehaviour
     public Image healthBar;
     public TextMeshProUGUI healthText;
     public TextMeshProUGUI clockText;
+    // Shows "Night 1"
+    public TextMeshProUGUI nightText;
 
     [Header("Backpack")]
     // Image Type = Filled
@@ -25,6 +27,7 @@ public class HUD : MonoBehaviour
         // Round up, so it only shows 0% when the house has really collapsed
         healthText.text = Mathf.CeilToInt(game.HouseHealth) + "%";
         clockText.text = game.ClockText;
+        if (nightText != null) nightText.text = game.night.displayName;
 
         Backpack backpack = Backpack.Instance;
         chargeBar.fillAmount = (float)backpack.Charge / backpack.MaxCharge;
