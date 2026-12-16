@@ -69,8 +69,10 @@ MonoBehaviour:
   role: 0
   moveSpeed: 4
   startFloor: {fileID: 0}
+  climbSpeed: 3
   spriteRenderer: {fileID: 1343347202361342386}
   minigameAnchor: {fileID: 1949165563634612154}
+  possessedSprite: {fileID: 0}
 --- !u!1 &1786930454098885878
 GameObject:
   m_ObjectHideFlags: 0
@@ -193,7 +195,7 @@ Transform:
   m_GameObject: {fileID: 3095467705057641618}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.7, z: 0}
+  m_LocalPosition: {x: 0, y: 1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -225,8 +227,8 @@ Transform:
   m_GameObject: {fileID: 4524317174089453504}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.725, z: 0}
-  m_LocalScale: {x: 0.55, y: 1.45, z: 1}
+  m_LocalPosition: {x: 0, y: -0.02, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5743292629294421483}
@@ -280,8 +282,8 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.5, g: 0.15801886, b: 0.35831788, a: 1}
+  m_Sprite: {fileID: 21300000, guid: dcc64dc9825aa4848a9e6a516c1cf178, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

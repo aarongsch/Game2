@@ -251,6 +251,9 @@ public class Ghost : Interactable
         possessedPlayer = handyman;
         handyman.SetPossessed(true);
 
+        // The ghost is inside him now
+        spriteRenderer.enabled = false;
+
         FreeSpawnPoint();
         AudioManager.Instance.PlaySFX(possessSound);
     }

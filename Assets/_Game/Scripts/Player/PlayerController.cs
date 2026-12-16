@@ -21,6 +21,8 @@ public class PlayerController : MonoBehaviour
     public SpriteRenderer spriteRenderer;
     // Empty child above the head where minigames appear (used in A5)
     public Transform minigameAnchor;
+    // Shown while possessed. Only the handyman has one.
+    public Sprite possessedSprite;
 
     // Other scripts can read these, but only this script changes them
     public PlayerKeys Keys { get; private set; }
@@ -40,10 +42,14 @@ public class PlayerController : MonoBehaviour
     // The minigame this player plays right now, and who wants the result
     Minigame currentMinigame;
     System.Action<bool> minigameFinished;
+    
+    // The sprite when not possessed
+    Sprite normalSprite;
 
     void Awake()
     {
         Keys = GetComponent<PlayerKeys>();
+        normalSprite = spriteRenderer.sprite;
     }
 
     void Start()
@@ -240,6 +246,9 @@ public class PlayerController : MonoBehaviour
     public void SetPossessed(bool possessed)
     {
         IsPossessed = possessed;
+
+        if (possessed && possessedSprite != null) spriteRenderer.sprite = possessedSprite;
+        else spriteRenderer.sprite = normalSprite;
 
         // A repair in progress fails
         if (possessed) FailMinigame();
