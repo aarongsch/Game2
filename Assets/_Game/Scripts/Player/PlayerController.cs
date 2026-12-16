@@ -27,10 +27,10 @@ public class PlayerController : MonoBehaviour
 
     [Header("Minigame position")]
     // Space one minigame needs (units), with a small gap
-    public float minigameWidth = 3.1f;
-    public float minigameHeight = 1.5f;
+    public float minigameWidth = 2.5f;
+    public float minigameHeight = 1.2f;
     // A minigame's centre never goes further left or right than this
-    public float maxMinigameX = 8f;
+    public float maxMinigameX = 8.3f;
 
     // Other scripts can read these, but only this script changes them
     public PlayerKeys Keys { get; private set; }

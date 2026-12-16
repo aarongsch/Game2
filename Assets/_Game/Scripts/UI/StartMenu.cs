@@ -46,8 +46,12 @@ public class StartMenu : MonoBehaviour
 
     public void Quit()
     {
+#if UNITY_EDITOR
+        // In the editor: stop Play mode
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        // In the finished game: close the window
         Application.Quit();
-        // Quit does nothing in the editor, so show that the button works
-        Debug.Log("Quit");
+#endif
     }
 }
