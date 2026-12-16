@@ -17,5 +17,5 @@ MonoBehaviour:
   minigamePrefab: {fileID: 6602909562396880214, guid: b6a0d3a30745f43cc9f3959b9b49701e, type: 3}
   drainPerSecond: 0.2
   failPenalty: 5
-  weight: 1
+  weight: 2
   breakSound: {fileID: 8300000, guid: 19e626f7aeed14c349ce48f7639fa4ba, type: 3}
