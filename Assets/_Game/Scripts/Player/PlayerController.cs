@@ -24,6 +24,14 @@ public class PlayerController : MonoBehaviour
     // Shown while possessed. Only the handyman has one.
     public Sprite possessedSprite;
 
+
+    [Header("Minigame position")]
+    // Space one minigame needs (units), with a small gap
+    public float minigameWidth = 3.1f;
+    public float minigameHeight = 1.5f;
+    // A minigame's centre never goes further left or right than this
+    public float maxMinigameX = 8f;
+
     // Other scripts can read these, but only this script changes them
     public PlayerKeys Keys { get; private set; }
     public Floor CurrentFloor { get; private set; }
@@ -42,6 +50,9 @@ public class PlayerController : MonoBehaviour
     // The minigame this player plays right now, and who wants the result
     Minigame currentMinigame;
     System.Action<bool> minigameFinished;
+
+    // The other player, so two minigames don't cover each other
+    PlayerController otherPlayer;
     
     // The sprite when not possessed
     Sprite normalSprite;
@@ -56,6 +67,11 @@ public class PlayerController : MonoBehaviour
     {
         staircases = FindObjectsByType<Staircase>(FindObjectsSortMode.None);
         CurrentFloor = startFloor;
+
+        foreach (PlayerController player in FindObjectsByType<PlayerController>(FindObjectsSortMode.None))
+        {
+            if (player != this) otherPlayer = player;
+        }
 
         // Put the feet on the start floor
         SetPosition(transform.position.x);
@@ -219,7 +235,38 @@ public class PlayerController : MonoBehaviour
         IsBusy = true;
         minigameFinished = onFinished;
         currentMinigame = Instantiate(prefab, minigameAnchor);
+        PlaceMinigame();
         currentMinigame.StartMinigame(Keys, extraTime, OnMinigameFinished);
+    }
+
+    // Keeps the minigame on the screen and next to the other player's minigame
+    void PlaceMinigame()
+    {
+        Vector3 position = currentMinigame.transform.position;
+        position.x = Mathf.Clamp(position.x, -maxMinigameX, maxMinigameX);
+
+        if (otherPlayer != null && otherPlayer.currentMinigame != null)
+        {
+            Vector3 other = otherPlayer.currentMinigame.transform.position;
+            bool overlapsX = Mathf.Abs(position.x - other.x) < minigameWidth;
+            bool overlapsY = Mathf.Abs(position.y - other.y) < minigameHeight;
+
+            if (overlapsX && overlapsY)
+            {
+                float left = other.x - minigameWidth;
+                float right = other.x + minigameWidth;
+
+                // Go to the side this player stands on, but never off the screen
+                bool goRight = position.x >= other.x;
+                if (right > maxMinigameX) goRight = false;
+                if (left < -maxMinigameX) goRight = true;
+
+                if (goRight) position.x = right;
+                else position.x = left;
+            }
+        }
+
+        currentMinigame.transform.position = position;
     }
 
     void OnMinigameFinished(bool success)

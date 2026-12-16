@@ -11,6 +11,8 @@ public class ItemData : ScriptableObject
     public string displayName;
     public ItemKind kind;
     public Sprite icon;
+    // Bonus items only: the picture lying on the floor
+    public Sprite dropSprite;
 
     [Header("Materials only")]
     // Key the exorcist presses to craft it (1 to 5). 0 = can't be crafted.

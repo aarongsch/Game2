@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Cross
   kind: 2
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 391cac7248675435689f4d57a69d75cd, type: 3}
+  dropSprite: {fileID: 21300000, guid: 862fedc33b4a542eb9f85daf9299eb48, type: 3}
   craftKey: 0
   chargeCost: 0

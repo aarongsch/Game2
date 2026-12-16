@@ -19,7 +19,7 @@ public class BonusPickup : MonoBehaviour
     {
         item = bonusItem;
 
-        if (item.icon != null) spriteRenderer.sprite = item.icon;
+        if (item.dropSprite != null) spriteRenderer.sprite = item.dropSprite;
         else spriteRenderer.color = PlaceholderColor();
     }
 
