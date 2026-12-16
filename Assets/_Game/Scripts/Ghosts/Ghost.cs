@@ -10,6 +10,8 @@ public class Ghost : Interactable
 
     // Seconds the Possessor needs to fly into the handyman
     public float flyTime = 1.2f;
+    // Seconds the Wrecker looks angry after it broke something
+    public float angryTime = 1f;
 
     [Header("Sounds")]
     public AudioClip exorcisedSound;
@@ -34,6 +36,8 @@ public class Ghost : Interactable
     float flyTimer;
     // Seconds until the next break
     float breakTimer;
+    // Seconds until the normal sprite comes back
+    float angryTimer;
     // Seconds until the exorcist may try again after a failure
     float retryTimer;
     // True while the exorcist plays the minigame
@@ -46,13 +50,28 @@ public class Ghost : Interactable
         spawnPoint = point;
         breakTimer = GameManager.Instance.night.breakInterval;
 
-        if (Data.sprite != null) spriteRenderer.sprite = Data.sprite;
-        else spriteRenderer.color = PlaceholderColor();
+        spriteRenderer.color = Color.white;
+        ShowAtSpawnPoint();
+    }
+
+    // A fixed place shows its own pictures, a free place shows the ghost's sprite
+    void ShowAtSpawnPoint()
+    {
+        spawnPoint.ShowArt(true);
+        spriteRenderer.sprite = Data.sprite;
+        spriteRenderer.enabled = spawnPoint.art == null;
     }
 
     void Update()
     {
         if (retryTimer > 0f) retryTimer -= Time.deltaTime;
+
+        // Angry long enough: back to the normal sprite
+        if (angryTimer > 0f)
+        {
+            angryTimer -= Time.deltaTime;
+            if (angryTimer <= 0f) spriteRenderer.sprite = Data.sprite;
+        }
 
         // Inside the handyman: follow him, don't break anything
         if (IsPossessing)
@@ -60,7 +79,7 @@ public class Ghost : Interactable
             transform.position = possessedPlayer.transform.position;
             return;
         }
-        
+
         // On the way to the handyman
         if (flyTarget != null)
         {
@@ -83,7 +102,16 @@ public class Ghost : Interactable
         {
             DamageManager.Instance.BreakSomething(GetFloor());
             breakTimer = interval;
+            ShowAngry();
         }
+    }
+
+    void ShowAngry()
+    {
+        if (Data.angrySprite == null) return;
+
+        spriteRenderer.sprite = Data.angrySprite;
+        angryTimer = angryTime;
     }
 
     // Inside the handyman the ghost is on his floor, not on its old one
@@ -99,6 +127,7 @@ public class Ghost : Interactable
     {
         // Not while it flies to the handyman
         if (flyTarget != null) return false;
+
         if (IsDark() && !IsPossessing) return false;
 
         return player.role == Role.Exorcist && !isBeingExorcised && retryTimer <= 0f;
@@ -131,7 +160,7 @@ public class Ghost : Interactable
 
             // Free the handyman, or free the room
             if (IsPossessing) possessedPlayer.SetPossessed(false);
-            if (spawnPoint != null) spawnPoint.CurrentGhost = null;
+            FreeSpawnPoint();
 
             Destroy(gameObject);
         }
@@ -162,6 +191,7 @@ public class Ghost : Interactable
             {
                 DamageManager.Instance.BreakSomething(GetFloor());
             }
+            ShowAngry();
         }
         else if (Data.type == GhostType.Thief)
         {
@@ -182,6 +212,11 @@ public class Ghost : Interactable
         flyTarget = handyman;
         flyStart = transform.position;
         flyTimer = 0f;
+
+        // Leave the place: now only the small flying ghost is visible
+        spawnPoint.ShowArt(false);
+        spriteRenderer.sprite = Data.flySprite;
+        spriteRenderer.enabled = true;
     }
 
     // Moves towards the handyman, slow at first, then faster
@@ -199,8 +234,15 @@ public class Ghost : Interactable
         flyTarget = null;
 
         // Another ghost was faster: go back to the room
-        if (handyman.IsPossessed) transform.position = flyStart;
-        else Possess(handyman);
+        if (handyman.IsPossessed)
+        {
+            transform.position = flyStart;
+            ShowAtSpawnPoint();
+        }
+        else
+        {
+            Possess(handyman);
+        }
     }
 
     // Flies into the handyman: he can't move, his repair fails, the room is free again
@@ -209,13 +251,18 @@ public class Ghost : Interactable
         possessedPlayer = handyman;
         handyman.SetPossessed(true);
 
-        if (spawnPoint != null)
-        {
-            spawnPoint.CurrentGhost = null;
-            spawnPoint = null;
-        }
-
+        FreeSpawnPoint();
         AudioManager.Instance.PlaySFX(possessSound);
+    }
+
+    // Another ghost can appear at this place again
+    void FreeSpawnPoint()
+    {
+        if (spawnPoint == null) return;
+
+        spawnPoint.ShowArt(false);
+        spawnPoint.CurrentGhost = null;
+        spawnPoint = null;
     }
 
     PlayerController FindHandyman()
@@ -231,13 +278,5 @@ public class Ghost : Interactable
     bool IsDark()
     {
         return LightsOutManager.Instance != null && LightsOutManager.Instance.IsDark;
-    }
-
-    // Placeholder colours until the ghost art arrives
-    Color PlaceholderColor()
-    {
-        if (Data.type == GhostType.Wrecker) return new Color(1f, 0.3f, 0.3f, 0.8f);
-        if (Data.type == GhostType.Thief) return new Color(1f, 0.9f, 0.2f, 0.8f);
-        return new Color(0.3f, 0.9f, 1f, 0.8f);
     }
 }

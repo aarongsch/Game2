@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GhostData
   displayName: Wrecker
   type: 0
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: cc03300c37bdc4e33a6cc86ac06ac32a, type: 3}
+  angrySprite: {fileID: 21300000, guid: 5b86623b3b4d942639ddc81b052e802d, type: 3}
+  flySprite: {fileID: 0}
   minigamePrefab: {fileID: 679032016228365151, guid: 1d21b70f4079143609c643145aa5d078, type: 3}
   spawnWeight: 1
   effectAmount: 2

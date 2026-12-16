@@ -10,6 +10,8 @@ public class GhostSpawner : MonoBehaviour
     public Ghost ghostPrefab;
     // The ghost types that can appear (drag in all 3)
     public GhostData[] ghostTypes;
+    // Two ghosts on the same floor are at least this far apart
+    public float minDistance = 1.7f;
     public AudioClip spawnSound;
 
     GhostSpawnPoint[] points;
@@ -47,37 +49,66 @@ public class GhostSpawner : MonoBehaviour
         return Mathf.Lerp(night.spawnIntervalStart, night.spawnIntervalEnd, GameManager.Instance.NightProgress);
     }
 
-    // Creates one ghost at a random free point. Returns false if all rooms have a ghost.
+    // Creates one ghost at a random free place. Returns false if there is no free place.
     public bool SpawnGhost()
     {
-        List<GhostSpawnPoint> free = new List<GhostSpawnPoint>();
-        foreach (GhostSpawnPoint point in points)
+        // Only the types that have a free place right now
+        List<GhostData> possibleTypes = new List<GhostData>();
+        foreach (GhostData type in ghostTypes)
         {
-            if (point.CurrentGhost == null) free.Add(point);
+            if (GetFreePoints(type).Count > 0) possibleTypes.Add(type);
         }
-        if (free.Count == 0) return false;
+        if (possibleTypes.Count == 0) return false;
 
-        GhostSpawnPoint chosen = free[Random.Range(0, free.Count)];
-        Ghost ghost = Instantiate(ghostPrefab, chosen.transform.position, Quaternion.identity, transform);
-        ghost.Setup(PickType(), chosen);
-        chosen.CurrentGhost = ghost;
+        GhostData chosenType = PickType(possibleTypes);
+        List<GhostSpawnPoint> free = GetFreePoints(chosenType);
+        GhostSpawnPoint chosenPoint = free[Random.Range(0, free.Count)];
+
+        Ghost ghost = Instantiate(ghostPrefab, chosenPoint.transform.position, Quaternion.identity, transform);
+        ghost.Setup(chosenType, chosenPoint);
+        chosenPoint.CurrentGhost = ghost;
 
         AudioManager.Instance.PlaySFX(spawnSound);
         return true;
     }
 
+    // All places where this type can appear right now
+    List<GhostSpawnPoint> GetFreePoints(GhostData type)
+    {
+        List<GhostSpawnPoint> free = new List<GhostSpawnPoint>();
+        foreach (GhostSpawnPoint point in points)
+        {
+            if (point.type == type && !IsTaken(point)) free.Add(point);
+        }
+        return free;
+    }
+
+    // True if a ghost is at this place or too close to it on the same floor
+    bool IsTaken(GhostSpawnPoint point)
+    {
+        foreach (GhostSpawnPoint other in points)
+        {
+            if (other.CurrentGhost == null) continue;
+
+            Vector3 difference = other.transform.position - point.transform.position;
+            bool sameFloor = Mathf.Abs(difference.y) < 0.5f;
+            if (sameFloor && Mathf.Abs(difference.x) < minDistance) return true;
+        }
+        return false;
+    }
+
     // Picks a ghost type: a type with spawn weight 2 comes twice as often as one with 1
-    GhostData PickType()
+    GhostData PickType(List<GhostData> types)
     {
         float totalWeight = 0f;
-        foreach (GhostData type in ghostTypes) totalWeight += type.spawnWeight;
+        foreach (GhostData type in types) totalWeight += type.spawnWeight;
 
         float roll = Random.Range(0f, totalWeight);
-        foreach (GhostData type in ghostTypes)
+        foreach (GhostData type in types)
         {
             roll -= type.spawnWeight;
             if (roll <= 0f) return type;
         }
-        return ghostTypes[ghostTypes.Length - 1];
+        return types[types.Count - 1];
     }
 }

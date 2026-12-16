@@ -15,6 +15,8 @@ MonoBehaviour:
   displayName: Possessor
   type: 2
   sprite: {fileID: 0}
+  angrySprite: {fileID: 0}
+  flySprite: {fileID: 21300000, guid: 356532569e355461397f33180552e9df, type: 3}
   minigamePrefab: {fileID: 6602909562396880214, guid: b6a0d3a30745f43cc9f3959b9b49701e, type: 3}
   spawnWeight: 1
   effectAmount: 0
