@@ -106,7 +106,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6602909562396880214, guid: b6a0d3a30745f43cc9f3959b9b49701e, type: 3}
       propertyPath: markerSpeed
-      value: 1.8
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6602909562396880214, guid: b6a0d3a30745f43cc9f3959b9b49701e, type: 3}
       propertyPath: greenZoneSize
