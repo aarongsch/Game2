@@ -266,7 +266,7 @@ MonoBehaviour:
   houseCollapsedText: The house collapsed!
   dollEscapedText: The doll got out!
   background: {fileID: 8619094793490830479}
-  houseCollapsedPicture: {fileID: 0}
+  houseCollapsedPicture: {fileID: 21300000, guid: 4d035585bfb1b4a31b4a1c012d8a675b, type: 3}
   dollEscapedPicture: {fileID: 0}
 --- !u!114 &8764328943361337926
 MonoBehaviour:
